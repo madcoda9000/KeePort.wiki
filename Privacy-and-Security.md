@@ -1,0 +1,109 @@
+KeePort is built so that the server never needs to know what is inside your vaults. This page explains what the server can and cannot see, which connections to the internet exist and when, and which protections are built in. It is meant for users who want to understand what they trust, and for administrators who run the server.
+
+## Zero-knowledge
+
+- The server stores `.kdbx` files as encrypted blobs. It never parses their contents.
+- Your master password and key file never leave your device. Decryption, editing and re-encryption happen only in the browser or in the KeePass app.
+- A save sends the newly encrypted file back to the server. The server only checks that it is a KDBX file and that it is based on the current version.
+- Administrators manage files and access, but cannot open a vault without its master password.
+
+This also means: **nobody can recover a forgotten master password**, not even the administrator. See [FAQ and troubleshooting](FAQ-and-Troubleshooting#i-forgot-the-master-password-of-a-vault).
+
+## What the server can and cannot see
+
+| KeePort sees | KeePort never sees |
+|---|---|
+| Encrypted `.kdbx` bytes | Master passwords and key files |
+| File names, sizes, revisions, timestamps | Entry titles, usernames, passwords |
+| Users, permissions, hashes of account and WebDAV app passwords | URLs, notes, TOTP secrets, attachments |
+| WebDAV request metadata (method, path, status, credential, client IP, some headers, size, duration) | Anything inside a vault |
+| Sign-in counts per hour, without names or IP addresses | |
+| The host name of a website, only when a user clicks **Save website icon** | |
+
+Account settings that you choose in the web vault, such as auto-lock time or whether website icons are loaded, are stored on the server with your account.
+
+## Outgoing connections
+
+KeePort makes no outside connections by default. Each one below is off until a user turns it on or uses it.
+
+| Connection | From | When | Who sees what |
+|---|---|---|---|
+| Website icons | Your browser | Only if you turn on **Load website icons** in [Account settings](Account-Settings) (*since 0.11*). | Each website sees your IP address when your browser loads its icon. The KeePort server never sees the URLs. |
+| Save website icon | The KeePort server | Only when a user clicks **Save website icon** in an entry (*since 0.14*). | The server downloads the icon once. It sends only the host name of the site. The browser then stores the icon in the vault. |
+| Have I Been Pwned | Your browser | Only if you turn on **Check passwords against Have I Been Pwned** in your account settings (*since 0.14*). | The browser sends only the first 5 characters of each password's SHA-1 hash, with padding, and compares the rest locally. Neither the passwords nor the KeePort server are involved. |
+
+The update script for Synology and QNAP contacts GitHub to find and download a release, but only when an administrator runs it.
+
+### Website icon downloads by the server
+
+When a user clicks **Save website icon**, the server fetches the icon because browsers cannot read images from other sites. These downloads:
+
+- reach public HTTPS sites only;
+- refuse addresses in your network, loopback and reserved ranges, also after redirects;
+- are limited in size, time and rate;
+- are stored in the vault as a 32×32 PNG.
+
+To turn the server download off completely, set `KEEPORT_FAVICON_DOWNLOAD=false` in `.env` and run `docker compose up -d`. Do this if the server has no internet access or must not contact other sites. Users then get the message *Downloading website icons is turned off on this server.* Icons already stored in vaults are still shown.
+
+## Content-Security-Policy
+
+KeePort sends a strict Content-Security-Policy, so the pages can only load code from KeePort itself.
+
+| Area | Allows in addition to KeePort itself |
+|---|---|
+| Admin console | Nothing. Images only from KeePort and data URLs. |
+| Web vault | HTTPS images (for opt-in website icons) and connections to `https://api.pwnedpasswords.com` (for the opt-in breach check). |
+| API and WebDAV | Nothing; these responses never render pages. |
+
+## Accounts and roles
+
+- **Admin** accounts can only use the admin console. **User** accounts can only use the web vault and WebDAV. A stolen admin password does not open the web vault, and a user password does not open the admin console.
+- Account passwords and WebDAV app passwords are stored as Argon2id hashes.
+- Passwords must have at least 10 characters and must not equal the username.
+- Every KeePass app gets its own WebDAV app password, which can be revoked on its own.
+
+## Sessions
+
+- After sign-in, the browser gets a session cookie. It is `HttpOnly` and `SameSite`, and changes are protected by CSRF tokens.
+- Over HTTPS the cookie is always `Secure`. Set `KEEPORT_COOKIE_SECURE=true` when KeePort is served over HTTPS.
+- The admin console and the web vault use separate sessions.
+- A session lasts 12 hours by default and is extended while you keep using KeePort.
+- **Sign out** ends the session on the server.
+- Disabling an account stops its sessions and its WebDAV app passwords at once. Deleting an account removes its sessions.
+
+In the web vault, an unlocked vault also locks automatically. Details are in [Web vault](Web-Vault) and [Account settings](Account-Settings).
+
+## Rate limits
+
+Rate limits slow down password guessing. They count requests per minute per client IP address.
+
+| Limit | Default | Applies to |
+|---|---|---|
+| Sign-in and setup | 10 | Sign-in to the admin console and the web vault, and the first-run setup. Session checks and sign-out are not counted. |
+| WebDAV | 60 | All WebDAV requests, counted before authentication, so wrong passwords count too. |
+
+Over the limit, KeePort answers `429 Too Many Requests` with a `Retry-After` header. Administrators change the limits under **Settings** in the admin console (see [Admin console](Admin-Console#rate-limits)).
+
+Behind a reverse proxy, KeePort only accepts the real client address from proxies listed in `KEEPORT_TRUSTED_PROXIES`. Catch-all entries such as `0.0.0.0/0` are refused at startup. See [Trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy).
+
+## No silent overwrites
+
+KeePort never overwrites a newer version of a vault with an older one.
+
+- Every vault has a revision and an ETag. A save is only accepted if it is based on the current version.
+- KeePass apps that do not send `If-Match` are checked against the version their app password last downloaded.
+- A stale save leaves the vault untouched. The submitted file is kept as a conflict copy without access grants, so only administrators see it.
+- Files are written atomically (temporary file, flush to disk, rename), so a crash does not leave a half-written vault.
+- Deleting a vault in the admin console is a soft delete that can be restored. Vaults cannot be deleted or renamed via WebDAV.
+
+See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts work](KeePass-Apps#how-sync-and-conflicts-work).
+
+## Logging
+
+- The WebDAV log records method, path, status, credential, client IP, `If-Match`, `Depth`, `Destination`, `Overwrite`, size and duration. It never records passwords or file contents. Administrators see the latest 5,000 requests.
+- Sign-ins are counted per hour without names, IP addresses or passwords, and the counts are kept for 30 days.
+
+## Network exposure
+
+- The admin console only answers on its own port and uses HTTPS with a self-signed certificate. Never make it reachable from the internet. See [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console)
+- Use HTTPS (for example through a reverse proxy) before you expose the web vault or WebDAV beyond your LAN. The web vault cannot unlock vaults without HTTPS anyway.

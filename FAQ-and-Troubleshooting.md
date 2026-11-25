@@ -1,0 +1,186 @@
+This page answers common questions and explains the error messages you may see in the web vault, the admin console and KeePass apps. Problems during installation (container does not start, ports, data folder) are covered in the [troubleshooting table of the deployment guide](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-troubleshooting).
+
+## Passwords
+
+### I forgot the master password of a vault
+
+The vault cannot be opened again. KeePort never receives master passwords or key files, so neither KeePort nor the administrator can recover them. This is what zero-knowledge means.
+
+If you still have the vault open somewhere (for example in a KeePass app that is unlocked), export or copy what you need. Otherwise only a backup that uses a password you still know helps.
+
+### I forgot my account password
+
+Ask an administrator to set a new one:
+
+1. In the admin console, open **Users**.
+2. Type the new password in the user's **New password** field.
+3. Click **Save** in the same row.
+
+The new password must have at least 10 characters and must not equal the username. Afterwards, change it yourself in the web vault (see [Account settings](Account-Settings)). The account password and the vault master passwords are independent of each other.
+
+### I forgot the admin password
+
+Another administrator can reset it under **Users**. KeePort has no password reset by email, so a second administrator account is a useful fallback.
+
+### Which password goes where?
+
+| Password | Used for | Set by |
+|---|---|---|
+| Account password | Signing in to the web vault (user) or admin console (admin) | Administrator; users can change their own |
+| WebDAV app password | One KeePass app on one device | Administrator under **WebDAV credentials** |
+| Master password (and key file) | Unlocking a vault | Whoever created the vault; never sent to the server |
+
+## Signing in
+
+### I cannot sign in to the web vault with my admin account
+
+That is by design. Admin accounts can only use the admin console. The web vault answers *Invalid username or password.* Ask for, or create, a separate account with the role **User**.
+
+### "Invalid username or password."
+
+- Check the username and password.
+- The account may be disabled. An administrator can check the **Disabled** column under **Users**.
+- Admin accounts cannot sign in to the web vault, and user accounts cannot sign in to the admin console.
+
+### I am signed out right after signing in
+
+You open KeePort over plain HTTP while `KEEPORT_COOKIE_SECURE=true` is set. Use the HTTPS address, or set it to `false` if you only use plain HTTP inside your LAN.
+
+### "Too many requests. Wait and try again."
+
+You hit a rate limit (`429 Too Many Requests`). By default, KeePort allows 10 sign-in attempts and 60 WebDAV requests per minute per IP address.
+
+- Wait a minute and try again.
+- If every device is affected at once, KeePort probably sees all of them with the address of your reverse proxy. Check the **Client IP** in **Logs → WebDAV logs**. If it is the same for all devices, [trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy).
+- Otherwise an administrator can raise the limits under **Settings → Rate limits**.
+
+## Connection and certificate
+
+### "Secure connection required"
+
+The page was opened over plain `http://` with an IP address or host name. Browsers only provide the encryption functions KeePort needs over HTTPS or on `http://localhost`. You see the notice:
+
+- on the web vault's sign-in page and when you unlock a vault;
+- in the admin console's **Create a vault** card.
+
+What to do:
+
+- Open the web vault through its HTTPS address (reverse proxy).
+- Open the admin console with `https://<host>:8081/admin`.
+- Or use an SSH tunnel to `http://localhost`.
+
+Signing in, uploading and downloading files, users, permissions, settings and logs work without HTTPS. KeePass apps are not affected. See [Secure connection required](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-secure-connection-required). The older error `randomBytes is not a function` has the same cause.
+
+### My browser warns about the certificate on the admin port
+
+This is expected. The admin console uses a self-signed certificate that KeePort creates on first start.
+
+1. Choose **Advanced → Proceed** (Chrome, Edge) or **Advanced → Accept the Risk and Continue** (Firefox).
+2. The browser remembers the exception.
+
+To make sure you are talking to your own KeePort, compare the SHA-256 fingerprint in the browser's certificate details with the **SHA-256 fingerprint** on the admin **Dashboard** or in the container log (`docker compose logs keeport | grep -i "fingerprint"`). See [the admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning).
+
+### The admin console does not load
+
+- Use **`https://`**. Plain `http://` to the admin port fails with errors such as "connection reset".
+- Use the admin port (`8081` by default). On the web vault port, `/admin` returns `404`.
+- Check `KEEPORT_ADMIN_BIND` and `KEEPORT_ADMIN_HOST_PORT` in `.env`.
+
+## Vaults and permissions
+
+### I see "No shared vaults yet"
+
+No administrator has granted you access to a vault yet. Ask for access. The administrator sets it under **Vault files → Permissions**.
+
+### "This vault is read-only for your account."
+
+You have **Read only** access. The vault shows a **Read-only** badge. You can view entries and history but cannot save changes. Ask an administrator for **Read and write**.
+
+In a KeePass app, the same situation shows up as a failed save with `403`.
+
+### The vault does not unlock
+
+If **Unlock vault** shows an error, the master password or key file is usually wrong. Check the keyboard layout and Caps Lock. If the vault uses a key file, select it under **Key file**. If the vault uses both, enter the password and select the key file.
+
+### A save fails with a conflict
+
+Message in the web vault:
+
+> The vault changed on the server. Your submitted version was saved as a conflict copy for an administrator. Close and reopen the vault to load the latest version.
+
+Someone else (another browser or a KeePass app) saved the vault after you opened it. KeePort did not overwrite their change. Your version was kept as a conflict copy that only administrators see.
+
+1. Lock the vault and unlock it again, or click **Reload**, to load the latest version.
+2. Check whether your change is there. If not, make it again.
+3. If you need your lost version, ask an administrator for the conflict copy.
+
+For folder changes and moves the message ends with *Your change was not saved.* The web vault then reloads the last saved version, so it never shows changes that are not on the server.
+
+### Why are there `.conflict-…` files in Vault files?
+
+These are conflict copies. Each one is a save that arrived after someone else had already saved. Administrators can download them, share them with the person via **Permissions**, or delete them. See [Conflict copies](Admin-Console#conflict-copies).
+
+### Can I get back an older version of a vault file?
+
+Not from KeePort. The server keeps only the current file of each vault. Use your backups for older file versions. Older versions of single entries are kept inside the vault as entry history (see [History and tags](History-and-Tags)).
+
+### I deleted a vault by mistake
+
+An administrator can restore it: **Vault files → Show deleted → Restore**.
+
+## KeePass apps
+
+### WebDAV 401 in an app
+
+`401` means KeePort did not accept the credentials. Note that every app gets one `401` before it sends its credentials; that one is normal. If the app keeps failing:
+
+- **Username:** use the generated WebDAV username from **WebDAV credentials** (for example `anna-iphone-keepassium`), not your account name.
+- **Password:** use the WebDAV app password, not your account password or the master password.
+- **Revoked:** the credential may have the status **Revoked**. Ask for a new one.
+- **Account:** the owning account may be disabled, deleted or have the role **Admin**. WebDAV only works for enabled **User** accounts.
+
+### WebDAV 403 in an app
+
+- The vault is read-only for you and the app tried to save.
+- The app tried to delete or rename a vault. Both are only possible in the admin console.
+
+### A KeePass app cannot save
+
+An administrator can check **Logs → WebDAV logs** right after the save attempt and look at the `PUT` or `MOVE` request:
+
+| Status | Meaning and fix |
+|---|---|
+| `412 Precondition Failed` | Someone saved in between. In KeePass2Android choose **Merge**. An administrator can provide the conflict copy if needed. |
+| `428 Precondition Required` | The app neither sent `If-Match` nor downloaded the vault with this app password. Reopen the vault from the server in the app, then save again. |
+| `404` on a temporary name | The app uses a temporary file name pattern KeePort does not know. |
+| `429 Too Many Requests` | Wait for the time in `Retry-After`. See [Too many requests](#too-many-requests-wait-and-try-again). |
+
+### Does KeePassXC sync with KeePort?
+
+Not directly. KeePassXC works with downloaded and uploaded files. See [KeePassXC](KeePass-Apps#keepassxc).
+
+### A change from my phone does not show in the web vault
+
+Click **Reload** next to **Lock vault**. It loads the latest version from the server without asking for the master password again (*since 0.8*).
+
+## Administration
+
+### The admin console shows "Your data may not be backed up"
+
+KeePort's data is in a Docker volume or not mounted, so NAS backup tools may miss it. Open **Settings → Data storage** for details and follow [Move data from the Docker volume to a folder](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#move-data-from-the-docker-volume-to-a-folder).
+
+### I cannot delete or disable an administrator
+
+KeePort keeps at least one enabled administrator. The last one cannot be disabled, changed to **User** or deleted. You also cannot delete your own account.
+
+### There is no setup token in the log
+
+An administrator already exists. Sign in at `/admin`.
+
+### The WebDAV log shows the same Client IP for every device
+
+That is the address of your reverse proxy. Set `KEEPORT_TRUSTED_PROXIES=gateway` if the proxy runs on the same host, otherwise add its address. See [Trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy).
+
+### After an update the browser still shows the old version
+
+*Fixed in 0.6.1.* Since then a new release appears on the next page load. Check the version badge in the sidebar. If it still shows the old version, reload the page.

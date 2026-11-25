@@ -1,0 +1,62 @@
+This page is a short map of the installation, update and backup steps. The full, maintained instructions live in the [deployment guide](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md) in the repository. Each section below links straight to the matching part of that guide.
+
+## Before you start
+
+- You need Docker with Compose v2.
+- Always install a **release** (for example `v0.14.1`), not the development branch. The latest version is on the [Releases page](https://github.com/madcoda9000/KeePort/releases).
+- Not sure which path fits? See [Choose your path](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-choose-your-path) and [How the pieces fit together](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-how-the-pieces-fit-together).
+
+## Install
+
+| You run | Guide |
+|---|---|
+| Synology NAS with DSM 7.2 or later | [Synology DSM](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-synology-dsm) |
+| QNAP NAS with QTS 5 or QuTS hero | [QNAP QTS / QuTS hero](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-qnap-qts--quts-hero) |
+| Linux server or VPS | [Linux server (Caddy / nginx)](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-linux-server-caddy--nginx) |
+
+After the installation, continue with [First steps](First-Steps).
+
+## Ports and the admin console
+
+KeePort uses two ports:
+
+| Port | Serves | Who should reach it |
+|---|---|---|
+| `8080` (configurable) | Web vault and WebDAV | Your devices, through HTTPS if anything leaves your LAN |
+| `8081` | Admin console, always over HTTPS with a self-signed certificate | Only you, from your LAN or a VPN. Never the internet. |
+
+- [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console) – what `KEEPORT_ADMIN_BIND` does and why a VPS needs `127.0.0.1`.
+- [The admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning) – why your browser warns once and how to check the fingerprint.
+
+## Secure connection (HTTPS)
+
+Browsers only allow the encryption functions KeePort needs over HTTPS or on `http://localhost`. Without HTTPS you can sign in to the web vault, but you cannot unlock a vault.
+
+- [Secure connection required](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-secure-connection-required) – which actions need HTTPS and the ways to get it.
+- HTTPS with the [Synology reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#4-https-with-the-dsm-reverse-proxy), the [QNAP reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#4-https-with-the-qts-reverse-proxy), or [Caddy / nginx](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-linux-server-caddy--nginx).
+
+## Reverse proxy
+
+If a reverse proxy sits in front of KeePort, tell KeePort to trust it. Otherwise all devices share one rate-limit quota and the WebDAV log shows only the proxy's address.
+
+- [Trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) – `KEEPORT_TRUSTED_PROXIES=gateway` for a proxy on the same host, or the proxy's address.
+
+## Updating
+
+- [Updating](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-updating) – the update script for Synology and QNAP (with backup and automatic rollback), updating by hand, and the Linux steps.
+- Read the [changelog](https://github.com/madcoda9000/KeePort/blob/main/CHANGELOG.md) and make a backup before every update.
+- After an update, the version badge in the sidebar of the web vault and the admin console shows the running version.
+
+## Backups
+
+- [Backup & restore](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-backup--restore) – what is in `/data` and how to back it up.
+- [Move data from the Docker volume to a folder](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#move-data-from-the-docker-volume-to-a-folder) – needed if **Settings → Data storage** in the admin console shows *Docker volume*.
+
+## Configuration
+
+- [Configuration reference](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-configuration-reference) – every `KEEPORT_*` variable in `.env`.
+- [Request limits](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#request-limits) – sign-in and WebDAV rate limits. You change them in the admin console under **Settings** (see [Admin console](Admin-Console#settings)).
+
+## Problems during installation
+
+See [Troubleshooting](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-troubleshooting) in the deployment guide and [FAQ and troubleshooting](FAQ-and-Troubleshooting) in this wiki.

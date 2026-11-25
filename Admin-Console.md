@@ -1,0 +1,314 @@
+The admin console is where administrators manage KeePort: vault files, users, permissions, WebDAV app passwords, rate limits and logs. It never shows the contents of a vault. This page describes every page of the console. For the first setup, see [First steps](First-Steps).
+
+## Reaching the admin console
+
+- Address: **`https://<host>:8081/admin`**. Use `https://`; plain `http://` to the admin port does not work.
+- The admin console only answers on the admin port. On the web vault port (`8080`) `/admin` returns `404`.
+- The port uses HTTPS with a self-signed certificate that KeePort creates on first start. Your browser warns once; accept it. See [the admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning).
+- By default the admin port is reachable from every network of the host. Never forward it on your router or publish it through a reverse proxy. On a server with a public IP, set `KEEPORT_ADMIN_BIND=127.0.0.1` and use an SSH tunnel. See [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console)
+- Only accounts with the role **Admin** can sign in. Admin accounts cannot use the web vault or WebDAV.
+
+## Layout
+
+- The sidebar lists **Dashboard**, **Vault files**, **Users**, **WebDAV credentials**, **Settings** and **Logs** (with **WebDAV logs** below it).
+- The sidebar header shows the running KeePort version.
+- The sidebar footer shows your account and the **Profile** button.
+- The top bar has a light/dark mode button and **Sign out**.
+- Tables have a search field, sortable column headers and paging with 10, 20 or 50 rows per page.
+
+If KeePort's data is stored in a Docker volume or not mounted at all, every page shows the warning **Your data may not be backed up**, with a link to the storage details and to the guide for moving the data to a folder.
+
+## Dashboard
+
+*Since 0.10.*
+
+The console opens on the dashboard. It shows the state of your KeePort instance at a glance. Click **Refresh** to reload it.
+
+![Admin dashboard](images/admin-dashboard.webp)
+
+| Area | What it shows |
+|---|---|
+| Status badge | **KeePort is running**, or **Status not available** if the dashboard could not be loaded. |
+| **Uptime** | How long KeePort has been running and since when. |
+| **Vaults** | Number of vaults, deleted vaults and conflict copies. The arrow opens **Vault files**. |
+| **Accounts** | Number of users and admins, including disabled ones. The arrow opens **Users**. |
+| **WebDAV app passwords** | Active app passwords and WebDAV requests in the last 24 hours. |
+| **Sign-ins** | Successful / failed sign-ins to the admin console and the web vault in the last 24 hours and 7 days. Rate-limited requests are not counted. |
+| **WebDAV activity** | Requests, errors, **Outdated saves (412)** and the last request in the last 24 hours. **Logs** opens the WebDAV logs. |
+| **System** | KeePort version, .NET, operating system, whether it runs in Docker, start time. |
+| **Network & admin access** | Container IPs, vault and admin ports, whether admin HTTPS is on, certificate expiry and SHA-256 fingerprint, trusted proxies. |
+| **Data storage** | Whether data is in a host folder or a Docker volume, the data directory and its source on the host. |
+
+A **Needs attention** box appears when something needs a look:
+
+- Data is not stored in a host folder and may be missing from NAS backups.
+- Conflict copies wait for review.
+- The admin certificate expires within 30 days. KeePort renews it on the next restart.
+- Failed admin sign-ins in the last 24 hours.
+
+KeePort only counts sign-ins per hour. It stores no names, IP addresses or passwords for this and keeps the counts for 30 days. Values that could not be read show **Not available**, never zero. Docker's own status is not visible from inside the container; use an external monitor to know when the whole container is down.
+
+## Vault files
+
+Here you create, upload, rename, download, delete and restore vault files, and open their permissions.
+
+![Vault files page](images/admin-vaults.webp)
+
+### Create a vault
+
+The vault is created and encrypted in your browser, then uploaded. This needs a secure connection (HTTPS or `localhost`). Over plain HTTP the card shows **Secure connection required** and the button is disabled.
+
+1. In **Create a vault**, enter a **Vault name**, for example `family.kdbx`.
+2. Enter a **Master password**.
+3. Click **Create KDBX**.
+
+KeePort never receives the master password. Keep it safe; it cannot be recovered.
+
+### Upload a vault
+
+1. In **Upload a vault**, click the **KDBX file** field.
+2. Select a `.kdbx` file. It uploads as soon as you select it.
+
+Rules for uploads:
+
+- The name must end in `.kdbx` and must not already be used by another vault.
+- The file must be a real KDBX file. Other files are rejected.
+- An upload always creates a new vault. You cannot replace the contents of an existing vault by uploading a file with the same name.
+
+### The vault list
+
+**Stored vaults** lists every vault with **Name**, **Size**, **Rev** (revision), **Updated**, **Status** and **Actions**.
+
+- **Rev** counts the saves. Each accepted save increases it by one.
+- KeePort keeps only the current file of each vault. There are no older file revisions on the server to roll back to. Earlier versions of single entries are stored inside the vault itself (see [History and tags](History-and-Tags)). For file-level copies, use backups.
+
+### Rename a vault
+
+1. Click **Rename** in the vault's row.
+2. Enter the new **File name** (ending in `.kdbx`).
+3. Click **Save name**.
+
+Renaming does not change the encrypted contents. KeePass apps that use the old WebDAV address must be pointed to the new name. Vaults cannot be renamed via WebDAV.
+
+### Download a vault
+
+Click the download button in the vault's row. You get the encrypted `.kdbx` file, which any KeePass app can open with the master password. This also works for deleted vaults.
+
+### Delete and restore a vault
+
+Deleting is a soft delete. The file stays on the server and can be restored.
+
+To delete a vault:
+
+1. Click **Delete** in the vault's row.
+2. Confirm **Move this vault to deleted files?** with **Delete**.
+
+A deleted vault disappears from the web vault and from WebDAV.
+
+To restore a vault:
+
+1. Select **Show deleted** above the list.
+2. Click **Restore** in the row of the deleted vault.
+
+A restored vault gets back its permissions: deleting a vault keeps them. If another vault now uses the same name, the restore is refused; rename that vault first.
+
+There is no permanent delete in the admin console. Vaults cannot be deleted via WebDAV.
+
+### Conflict copies
+
+KeePort never silently overwrites a vault. Every save is checked against the version the client last saw. If someone else saved in between, the original stays untouched and the submitted file is stored as a separate vault, a conflict copy, named like:
+
+```text
+<name>.conflict-<UTC timestamp>-<client>-<id>.kdbx
+```
+
+`<client>` is `webdav` for KeePass apps and `rest` for the web vault.
+
+- Conflict copies appear in **Stored vaults** like any other vault.
+- They have no access grants, so only administrators see them.
+- The dashboard counts them and lists them under **Needs attention**.
+
+What you can do with a conflict copy:
+
+- **Download** it and give it to the person who made the change, or merge it in a KeePass app.
+- Click **Permissions** to share it with the person, so they can open it in the web vault and copy their changes over.
+- **Delete** it when it is no longer needed.
+
+### Permissions
+
+Each vault has its own access list. A new vault has none.
+
+To change who can access a vault:
+
+1. Click **Permissions** in the vault's row. The **Vault permissions** panel opens.
+2. For each user, choose **No access**, **Read only** or **Read and write**.
+3. Click **Save permissions**.
+
+![Vault permissions panel](images/admin-permissions.webp)
+
+| Permission | Web vault | WebDAV (KeePass apps) |
+|---|---|---|
+| **No access** | The vault is not listed. | The vault is not listed; access is refused. |
+| **Read only** | The vault opens with a **Read-only** badge. Changes cannot be saved. | The app can download the vault. Saves are refused with `403`. |
+| **Read and write** | The vault opens with a **Read-write** badge. Changes are saved to the server. | The app can download and save the vault. |
+
+Good to know:
+
+- The panel lists only enabled accounts with the role **User**. Admin accounts and disabled accounts are not shown.
+- **Save permissions** replaces the whole access list of the vault.
+- Permissions are checked the same way in the web vault, the API and WebDAV.
+
+## Users
+
+Here you create accounts, change roles, disable accounts, reset passwords and delete accounts.
+
+![Users page](images/admin-users.webp)
+
+### Roles
+
+| Role | Can use |
+|---|---|
+| **Admin** | Only the admin console. |
+| **User** | Only the web vault and WebDAV, for the vaults they were granted. |
+
+If one person needs both, create two accounts.
+
+### Create a user
+
+1. In **Create a user**, enter **Username**, **Email address** and **Password**.
+2. Choose the **Role**: **User** or **Admin**.
+3. Click **Create user**.
+
+Rules:
+
+- Username: 3 to 64 characters; letters, digits, `.`, `_`, `-` and `@`. Each username can exist only once.
+- Password: 10 to 256 characters, not the same as the username.
+- A valid email address is required.
+
+A new user has no vault access. Grant it under [Permissions](#permissions).
+
+### Edit an account
+
+The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **New password**, **Last login** and **Actions**. To change an account:
+
+1. Change the **Role**, select or clear **Disabled**, or type a **New password** (the field shows *Unchanged* while empty).
+2. Click **Save** in the same row.
+
+- **Disabled** accounts cannot sign in. Their open sessions stop working, and their WebDAV app passwords are refused.
+- A **New password** replaces the account password. Use this when a user forgot their password. It does not change any vault master password.
+- A new password signs the account out everywhere: open sessions in the web vault end at once. *Since 0.14.2.* WebDAV app passwords are separate and keep working; revoke them under [WebDAV credentials](#webdav-credentials) if a device was lost. If you reset your own password, you stay signed in in the current browser.
+- The last enabled administrator cannot be disabled or changed to **User**.
+
+### Delete an account
+
+1. Click **Delete** in the row.
+2. Confirm with **Delete**.
+
+This permanently removes the account, its vault permissions, its WebDAV credentials and its sessions. The vault files stay. You cannot delete your own account or the last administrator.
+
+## WebDAV credentials
+
+KeePass apps sign in with a WebDAV app password, not with the account password. Create one per device, so you can revoke a lost phone without affecting the others.
+
+![WebDAV credentials page](images/admin-webdav-credentials.webp)
+
+### Create an app password
+
+1. In **Create a WebDAV credential**, choose the **User**. Only enabled accounts with the role **User** are offered.
+2. Enter a **Label** for the device, for example `iPhone KeePassium` (up to 100 characters).
+3. Enter an **App password**: 10 to 256 characters, not the same as the username.
+4. Click **Create credential**.
+5. Note the **Username** of the new row in **App credentials**.
+
+KeePort generates the WebDAV username from the account name and the label, for example `anna-iphone-keepassium` for the user `anna` and the label `iPhone KeePassium`. If the name is taken, it adds a number.
+
+Give the user the generated WebDAV username and the app password. The app password is stored only as a hash and is not shown again. If it gets lost, revoke the credential and create a new one.
+
+### The credential list
+
+**App credentials** shows **Username**, **Label**, **User**, **Created**, **Last used**, **Status** and **Actions**.
+
+### Revoke an app password
+
+1. Click **Revoke** in the row.
+2. Confirm **Revoke WebDAV access?** with **Revoke**.
+
+The app that uses this credential can no longer connect. The row stays in the list with the status **Revoked**. Revoking does not affect the user's web vault sign-in or their other app passwords.
+
+## Settings
+
+Server-wide settings.
+
+![Settings page](images/admin-settings.webp)
+
+### Rate limits
+
+Limits are counted in requests per minute per IP address. Changes take effect immediately and survive restarts.
+
+| Field | Applies to | Default |
+|---|---|---|
+| **Sign-in and setup** | Sign-in to the admin console and the web vault, and the first-run setup | 10 |
+| **WebDAV** | All WebDAV requests, including failed authentication attempts | 60 |
+
+To change them:
+
+1. Enter whole numbers of 1 or more.
+2. Click **Save rate limits**.
+
+A client that goes over a limit gets `429 Too Many Requests` and has to wait. Behind a reverse proxy, [trust the proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) first; otherwise all devices share one quota.
+
+### Data storage
+
+*Since 0.6.*
+
+The **Data storage** card shows where KeePort keeps its database, vault files and admin certificate.
+
+| Value | Meaning |
+|---|---|
+| **Host folder** | Data is in a folder on the host (set via `KEEPORT_DATA`). Include this folder in your backups. |
+| **Docker volume** | Data is in a Docker volume. NAS backup tools such as Hyper Backup or Hybrid Backup Sync do not include it. |
+| **Not mounted** | Data is inside the container only and is lost when the container is recreated. |
+| **Unknown** | KeePort is not running in Docker, or the mount table is unavailable. |
+
+**Inside the container** shows the data path in the container, **On the host** the source on the host. On Synology the host path is shown as DSM sees it, for example `/@syno/docker/keeport-data` for `/volume1/docker/keeport-data`.
+
+If the card shows **Docker volume** or **Not mounted**, follow [Move data from the Docker volume to a folder](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#move-data-from-the-docker-volume-to-a-folder).
+
+### Admin profile
+
+Your own admin account is managed from the sidebar, not from **Settings**.
+
+1. Click **Profile** in the sidebar footer. The **Account settings** dialog opens.
+2. To change your email, edit **Email address** and click **Save email**.
+3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
+
+## WebDAV logs
+
+Open **Logs → WebDAV logs**. The page shows the latest 5,000 WebDAV requests from KeePass apps. Use it when an app cannot sync or save. Passwords and file contents are never logged.
+
+![WebDAV logs page](images/admin-webdav-logs.webp)
+
+| Column | Meaning |
+|---|---|
+| **Time** | When the request arrived, with seconds. |
+| **Method** | For example `PROPFIND`, `GET`, `PUT`, `MOVE`. |
+| **Path** | The requested path below `/webdav`. |
+| **Status** | The answer. `401` is shown neutral, because every app gets it once before it sends its credentials. Other errors are highlighted. |
+| **Credential** | The WebDAV username, or empty if the request was not authenticated. |
+| **Client IP** | The device's address. If all devices show the same address, trust your reverse proxy. |
+| **Details** | `If-Match`, `Depth`, the move destination, `Overwrite` and the request size, if present. |
+| **Duration** | Processing time in milliseconds. |
+
+Click **Refresh** to load new requests.
+
+Common status codes when an app saves:
+
+| Status | Meaning |
+|---|---|
+| `412` | The vault changed on the server since the app downloaded it. The submitted file was kept as a conflict copy. |
+| `428` | The app neither sent `If-Match` nor downloaded the vault with this app password first. Reopen the vault in the app and save again. |
+| `403` | The user has read-only access, or the app tried to delete or rename a vault. |
+| `404` on a temporary name | The app uses a naming pattern for temporary files that KeePort does not know. |
+| `429` | The WebDAV rate limit was hit. |
+
+More in [KeePass apps](KeePass-Apps) and [FAQ and troubleshooting](FAQ-and-Troubleshooting).

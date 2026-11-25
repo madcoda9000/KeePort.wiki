@@ -127,7 +127,7 @@ To change or turn off clipboard clearing, see [Account settings](Account-Setting
 ## Open an entry
 
 - **Double-click** a row to open the entry. *Since 0.13.*
-- Or click the entry's title.
+- Or click the entry's title. When you point at it, the mouse pointer turns into a hand and the title is underlined. *Since 0.14.3.*
 
 A single click on a row only marks it. Buttons, links and checkboxes in the row work as usual. The entry opens in a panel on the right. See [Entries](Entries).
 

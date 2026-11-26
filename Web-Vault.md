@@ -14,6 +14,20 @@ The web vault is the browser part of KeePort. You sign in with your KeePort acco
 
 This is your KeePort account password, not the master password of a vault. To change it, see [Account settings](Account-Settings).
 
+### Forgot password?
+
+*Since 0.19.* If your administrator has set up e-mail and your address is [confirmed](Account-Settings#confirm-your-e-mail-address):
+
+1. Click **Forgot password?** below the sign-in form.
+2. Enter your username or e-mail address and click **Send link**.
+3. Open the link in the e-mail (valid for 30 minutes, works once) and choose a new password.
+
+KeePort always shows the same answer, whether an account matches or not. Resetting signs you out everywhere. Your vaults' master passwords do not change. Administrator accounts cannot be reset by e-mail; another administrator sets a new password.
+
+### Invitation link
+
+*Since 0.19.* If an administrator invited you, the e-mail contains a link (valid for 48 hours). Open it, choose your password, then sign in. Your e-mail address counts as confirmed.
+
 ## Choose a vault file
 
 After signing in, the sidebar lists your vaults under **Shared vaults**.

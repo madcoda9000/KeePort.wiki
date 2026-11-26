@@ -48,6 +48,8 @@ To create a user:
 
 Give the person their username and password. They can change the password later in the web vault (see [Account settings](Account-Settings)).
 
+*Since 0.19:* with [e-mail set up](Admin-Console#e-mail), tick **Send an invitation by e-mail instead of setting a password** instead. The person gets a link and chooses the password themselves, so you never know it.
+
 ## Step 3: Create or upload a vault
 
 Click **Vault files** in the sidebar. You have two options.

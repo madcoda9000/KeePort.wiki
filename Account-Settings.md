@@ -34,6 +34,28 @@ Contents of your vaults are never translated: entry titles, folder names and fie
 
 Click **Save email address** to save it.
 
+### Confirm your e-mail address
+
+*Since 0.19.* Once your administrator has set up e-mail, the address shows **Not confirmed** until you confirm it:
+
+1. Click **Send code**. KeePort e-mails you a 6-digit code (valid for 30 minutes).
+2. Enter the code and click **Confirm**.
+
+Only a confirmed address gets security notifications and [Forgot password?](Web-Vault#forgot-password) links. If you change the address, it has to be confirmed again, and the previous address gets a short notice. Accepting an [invitation](Web-Vault#invitation-link) confirms the address too.
+
+### E-mail notifications
+
+*Since 0.19.* KeePort e-mails your confirmed address when:
+
+| Event | Can be turned off |
+|---|---|
+| Your account signs in from a browser or device it has not used in the last 90 days | Yes — **Sign-ins from a new browser or device** |
+| An administrator creates a WebDAV app password for you | Yes — **New WebDAV app passwords** |
+| Your account password is changed or reset | No |
+| Your e-mail address is changed (sent to the previous address) | No |
+
+The e-mails name the time, browser and IP address, never a password. If you did not do it, change your account password and tell your administrator.
+
 ## Vault preferences
 
 | Option | What it does | Default |

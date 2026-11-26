@@ -208,6 +208,8 @@ Rules:
 
 A new user has no vault access. Grant it under [Permissions](#permissions).
 
+*Since 0.19:* if [e-mail](#e-mail) is set up, you can tick **Send an invitation by e-mail instead of setting a password** for a user account. KeePort e-mails a link (valid for 48 hours) with which the person chooses their own password; you never know it. **Send invitation** in the user's row sends a new link, for example when the first one expired. The user list shows next to each address whether it is confirmed.
+
 ### Edit an account
 
 The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **New password**, **Last login** and **Actions**. To change an account:
@@ -261,6 +263,28 @@ The app that uses this credential can no longer connect. The row stays in the li
 Server-wide settings.
 
 ![Settings page](images/admin-settings.webp)
+
+### E-mail
+
+*Since 0.19.* Optional. With e-mail set up, KeePort sends invitations, password reset links, codes to confirm addresses, security notifications to users and warnings to administrators — each in the recipient's language.
+
+| Field | Meaning |
+|---|---|
+| **SMTP server**, **Port**, **Security** | e.g. `smtp.example.com`, `587` with STARTTLS or `465` with SSL/TLS. *None* only for a relay in your own network. |
+| **Username**, **Password** | If the server needs a sign-in. The password is stored encrypted and never shown again; leave the field empty to keep it. |
+| **Sender address**, **Sender name** | Who the e-mails come from. |
+| **Web vault address** | Links in e-mails point here, e.g. `https://vault.example.com`. Never the admin console. |
+
+**Admin warnings** go to every active administrator whose address is confirmed (see [Admin profile](#admin-profile)):
+
+| Warning | When | At most |
+|---|---|---|
+| Many failed sign-ins | 10 within 15 minutes | hourly |
+| Admin certificate expires | within 30 days | weekly |
+| Data not in a host folder | Docker volume or not mounted | weekly |
+| Low disk space | under 1 GB or 5 % free | daily |
+
+**Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes.
 
 ### Rate limits
 
@@ -321,6 +345,7 @@ Your own admin account is managed from the sidebar, not from **Settings**.
 1. Click **Profile** in the sidebar footer. The **Account settings** dialog opens.
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
+- To get [admin warnings](#e-mail), confirm your address: **Send code**, enter the code from the e-mail, **Confirm** (*since 0.19*). You can also choose to be told about sign-ins from a new browser.
 4. To change the language of the admin console, pick it under **Language** (*since 0.17*). It is saved right away and works as described in [Account settings → Language](Account-Settings#language).
 
 ## Audit log
@@ -339,12 +364,12 @@ Open **Logs → Audit log** (clicking **Logs** opens it directly). The page show
 
 | Area | Action tags |
 |---|---|
-| Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted` |
-| Own account | `PasswordChanged`, `EmailChanged`, `SettingsChanged` |
-| Users | `UserCreated`, `UserRoleChanged`, `UserDisabled`, `UserEnabled`, `UserPasswordReset`, `UserDeleted` |
+| Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted`, `InvitationAccepted`, `PasswordResetRequested`, `PasswordResetCompleted` |
+| Own account | `PasswordChanged`, `EmailChanged`, `SettingsChanged`, `EmailVerified` |
+| Users | `UserCreated`, `UserRoleChanged`, `UserDisabled`, `UserEnabled`, `UserPasswordReset`, `UserDeleted`, `InvitationSent` |
 | Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded`, `VaultVersionRestored` |
 | WebDAV | `AppPasswordCreated`, `AppPasswordRevoked` |
-| Settings | `RateLimitsChanged`, `AuditRetentionChanged`, `VersionSettingsChanged` |
+| Settings | `RateLimitsChanged`, `AuditRetentionChanged`, `VersionSettingsChanged`, `EmailSettingsChanged`, `TestEmailSent` |
 
 | Column | Meaning |
 |---|---|

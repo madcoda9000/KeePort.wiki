@@ -10,7 +10,7 @@ If you still have the vault open somewhere (for example in a KeePass app that is
 
 ### I forgot my account password
 
-Ask an administrator to set a new one:
+If e-mail is set up and your address is confirmed, click **Forgot password?** on the sign-in page (see [Forgot password?](Web-Vault#forgot-password)). Otherwise, ask an administrator to set a new one:
 
 1. In the admin console, open **Users**.
 2. Type the new password in the user's **New password** field.
@@ -186,6 +186,13 @@ That is the address of your reverse proxy. Set `KEEPORT_TRUSTED_PROXIES=gateway`
 Your proxy setting works. The device uses the public name of KeePort even at home, so the request goes to your router, which sends it back to the NAS (*NAT reflection*) and replaces the device's address with your public IP. On mobile data the log shows the device's real address.
 
 To see the LAN addresses, let your home network resolve the public name to the NAS's LAN IP (local DNS, e.g. a host override in OPNsense, Pi-hole or AdGuard Home). The certificate stays valid and the apps need no change. On Android, set **Private DNS** to *Automatic* or *Off*, otherwise the phone bypasses your local DNS. Step-by-step: [Devices at home show your own public IP](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#devices-at-home-show-your-own-public-ip).
+
+### E-mails from KeePort do not arrive
+
+1. In the admin console, open **Settings → E-mail** and click **Send test e-mail**. If it fails, the message is the mail server's answer — usually a wrong port/security combination (587 with STARTTLS, 465 with SSL/TLS), wrong credentials, or a server that does not accept the sender address.
+2. Check **Last error** and **Failed (7 days)** on the same card. E-mails are retried after 1, 5, 15 and 60 minutes, then given up.
+3. Check the recipient's spam folder. Many providers want the sender address to belong to the SMTP account.
+4. Notifications and reset links go only to **confirmed** addresses (Profile → **Send code**).
 
 ### After an update the browser still shows the old version
 

@@ -104,6 +104,16 @@ See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts
 - Sign-ins are counted per hour without names, IP addresses or passwords, and the counts are kept for 30 days.
 - The audit log (*since 0.16*) records who signed in and who changed users, vaults, permissions, app passwords and settings: time, action, account name, target, a short detail, IP address and browser. It never records passwords, tokens or vault contents. At a failed sign-in the typed username is stored, even if no such account exists. Entries are kept for 365 days by default (adjustable, at most 50,000 entries) and only administrators can read them. Every user sees their own last 20 sign-in attempts in the [account settings](Account-Settings#recent-sign-ins).
 
+## E-mail
+
+*Since 0.19.* E-mail is optional and off until an administrator sets up an SMTP server.
+
+- E-mails never contain passwords, master passwords or vault content. Codes and links are one-time: a confirmation code is valid for 30 minutes (5 attempts), a reset link for 30 minutes, an invitation for 48 hours.
+- Links carry 256 random bits after `#` in the address, so the token is not sent to the server or the reverse proxy when the page loads; KeePort stores only its SHA-256 hash.
+- "Forgot password?" answers the same whether an account exists or not, works only for user accounts with a confirmed address, and is limited to 3 links per hour and account.
+- The SMTP password is encrypted with ASP.NET Core Data Protection; the key is in `/data/keys`. Queued e-mails lose their content as soon as they are sent and are deleted after 7 days.
+- Your mail provider sees who receives which e-mail from KeePort, like for any e-mail.
+
 ## Network exposure
 
 - The admin console only answers on its own port and uses HTTPS with a self-signed certificate. Never make it reachable from the internet. See [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console)

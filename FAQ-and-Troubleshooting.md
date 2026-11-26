@@ -208,7 +208,7 @@ To see the LAN addresses, let your home network resolve the public name to the N
 ### E-mails from KeePort do not arrive
 
 1. In the admin console, open **Settings → E-mail** and click **Send test e-mail**. If it fails, the message is the mail server's answer — usually a wrong port/security combination (587 with STARTTLS, 465 with SSL/TLS), wrong credentials, or a server that does not accept the sender address.
-2. Check **Last error** and **Failed (7 days)** on the same card. E-mails are retried after 1, 5, 15 and 60 minutes, then given up.
+2. Open **Logs → E-mail log** (*since 0.23*). It shows each e-mail with recipient, status and the mail server's error. *Sent* means the mail server accepted it — then look at the spam folder and the address. *Retrying* or *Given up* shows why it failed. E-mails are retried after 1, 5, 15 and 60 minutes, then given up.
 3. Check the recipient's spam folder. Many providers want the sender address to belong to the SMTP account.
 4. Notifications and reset links go only to **confirmed** addresses (Profile → **Send code**).
 

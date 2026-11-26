@@ -10,7 +10,7 @@ The admin console is where administrators manage KeePort: vault files, users, pe
 
 ## Layout
 
-- The sidebar lists **Dashboard**, **Vault files**, **Users**, **WebDAV credentials**, **Settings** and **Logs** (with **Audit log** and **WebDAV logs** below it).
+- The sidebar lists **Dashboard**, **Vault files**, **Users**, **WebDAV credentials**, **Settings** and **Logs** (with **Audit log**, **WebDAV logs** and *since 0.23* **E-mail log** below it).
 - The sidebar header shows the running KeePort version.
 - The sidebar footer shows your account and the **Profile** button.
 - The top bar has a light/dark mode button and **Sign out**.
@@ -292,7 +292,9 @@ Server-wide settings.
 | Data not in a host folder | Docker volume or not mounted | weekly |
 | Low disk space | under 1 GB or 5 % free | daily |
 
-**Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes.
+**Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes. Each e-mail is listed in the [E-mail log](#e-mail-log).
+
+*Since 0.23:* **Keep e-mail log (days)** sets how long sent and given-up e-mails stay in the E-mail log: 1 to 365 days, by default 30.
 
 ### Two-factor sign-in
 
@@ -438,3 +440,23 @@ Common status codes when an app saves:
 | `429` | The WebDAV rate limit was hit. |
 
 More in [KeePass apps](KeePass-Apps) and [FAQ and troubleshooting](FAQ-and-Troubleshooting).
+
+## E-mail log
+
+*Since 0.23.* Open **Logs → E-mail log**. The page lists every e-mail KeePort sent or tried to send, newest first, for as long as set in [Settings → E-mail](#e-mail) (30 days by default). Use it when someone says an e-mail did not arrive. The content of the e-mails — codes and links — is deleted as soon as an e-mail was sent and is never shown.
+
+![E-mail log page](images/admin-email-log.webp)
+
+| Column | Meaning |
+|---|---|
+| **Time** | When the e-mail was queued, with seconds. |
+| **Type** | For example *Invitation*, *Password reset*, *Sign-in code*, *New sign-in* or *Test e-mail*. |
+| **Recipient** | The address the e-mail went to. |
+| **Subject** | The subject line in the recipient's language. |
+| **Status** | *Waiting* (in the queue), *Retrying* (failed, KeePort tries again after 1, 5, 15 and 60 minutes), *Sent* (the mail server accepted it) or *Given up* (failed after the last try). Hover *Waiting* or *Retrying* to see the next try. |
+| **Attempts** | How many tries failed. |
+| **Error** | The mail server's last answer, e.g. `Connection refused` or an authentication error. |
+
+The **Status** filter shows only e-mails in one state; the search covers all columns. Click **Refresh** to load new entries.
+
+*Sent* means the mail server accepted the e-mail. If it still does not arrive, look in the spam folder and check that it went to the right address. If an expected e-mail is missing from the log, it was not due: security notifications go only to confirmed addresses, and sign-in notices only for a new browser or device.

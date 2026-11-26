@@ -222,6 +222,7 @@ The **Accounts** table shows **User** (with email and whether it is confirmed), 
 - A **New password** replaces the account password. Use this when a user forgot their password. It does not change any vault master password.
 - A new password signs the account out everywhere: open sessions in the web vault end at once. *Since 0.14.2.* WebDAV app passwords are separate and keep working; revoke them under [WebDAV credentials](#webdav-credentials) if a device was lost. If you reset your own password, you stay signed in in the current browser.
 - The last enabled administrator cannot be disabled or changed to **User**.
+- *Since 0.21.2:* you cannot disable your own account or change your own role; ask another administrator.
 
 ### Two-factor sign-in of an account
 

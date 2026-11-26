@@ -208,14 +208,15 @@ Rules:
 
 A new user has no vault access. Grant it under [Permissions](#permissions).
 
-*Since 0.19:* if [e-mail](#e-mail) is set up, you can tick **Send an invitation by e-mail instead of setting a password** for a user account. KeePort e-mails a link (valid for 48 hours) with which the person chooses their own password; you never know it. **Send invitation** in the user's row sends a new link, for example when the first one expired. The user list shows next to each address whether it is confirmed.
+*Since 0.19:* if [e-mail](#e-mail) is set up, you can tick **Send an invitation by e-mail instead of setting a password** for a user account. KeePort e-mails a link (valid for 48 hours) with which the person chooses their own password; you never know it. **Send invitation** in the user's **⋯** menu sends a new link, for example when the first one expired. The user list shows next to each address whether it is confirmed.
 
 ### Edit an account
 
-The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **New password**, **Last login** and **Actions**. To change an account:
+The **Accounts** table shows **User** (with email and whether it is confirmed), **Role**, **Status** (*Active* or *Disabled*), **2FA** and **Last login**. *Since 0.21.1* every action is in the **⋯** menu at the end of the row, so the table fits without scrolling sideways. To change an account:
 
-1. Change the **Role**, select or clear **Disabled**, or type a **New password** (the field shows *Unchanged* while empty).
-2. Click **Save** in the same row.
+1. Click **⋯** → **Edit…**.
+2. Change the **Role**, tick **Disable account**, or type a **New password** (leave it empty to keep the password).
+3. Click **Save**.
 
 - **Disabled** accounts cannot sign in. Their open sessions stop working, and their WebDAV app passwords are refused.
 - A **New password** replaces the account password. Use this when a user forgot their password. It does not change any vault master password.
@@ -224,13 +225,13 @@ The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **Ne
 
 ### Two-factor sign-in of an account
 
-*Since 0.20.* The **2FA** column shows **On** for accounts that sign in with a second factor. If a user lost their phone and recovery codes, click **Reset 2FA** and confirm: the passkeys (*since 0.21*), the authenticator app, codes by e-mail and recovery codes of the account are removed or turned off, and it is signed out everywhere. The user signs in with the password alone and can set up a second factor again. The user gets an e-mail about the reset.
+*Since 0.20.* The **2FA** column shows **On** for accounts that sign in with a second factor. If a user lost their phone and recovery codes, click **⋯** → **Reset 2FA** and confirm: the passkeys (*since 0.21*), the authenticator app, codes by e-mail and recovery codes of the account are removed or turned off, and it is signed out everywhere. The user signs in with the password alone and can set up a second factor again. The user gets an e-mail about the reset.
 
 ![Users with the 2FA column](images/admin-users.webp)
 
 ### Delete an account
 
-1. Click **Delete** in the row.
+1. Click **⋯** → **Delete** in the row.
 2. Confirm with **Delete**.
 
 This permanently removes the account, its vault permissions, its WebDAV credentials and its sessions. The vault files stay. You cannot delete your own account or the last administrator.

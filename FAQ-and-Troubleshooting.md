@@ -13,8 +13,8 @@ If you still have the vault open somewhere (for example in a KeePass app that is
 If e-mail is set up and your address is confirmed, click **Forgot password?** on the sign-in page (see [Forgot password?](Web-Vault#forgot-password)). Otherwise, ask an administrator to set a new one:
 
 1. In the admin console, open **Users**.
-2. Type the new password in the user's **New password** field.
-3. Click **Save** in the same row.
+2. Click **⋯** → **Edit…** in the user's row and type the new password.
+3. Click **Save**.
 
 The new password must have at least 10 characters and must not equal the username. Afterwards, change it yourself in the web vault (see [Account settings](Account-Settings)). The account password and the vault master passwords are independent of each other.
 

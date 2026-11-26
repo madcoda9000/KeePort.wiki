@@ -85,6 +85,7 @@ While a vault is unlocked, the sidebar shows its folder tree below **Shared vaul
 |---|---|
 | **All entries** | Every entry in all folders, except entry templates and the recycle bin. The number is the count of these entries. |
 | **Expired** | Entries whose expiry date has passed. Only shown while at least one entry has expired. |
+| **Expiring soon** | *Since 0.22.* Entries expiring within your reminder period (30 days by default). Only shown while there are some. See [Entries](Entries#reminder-before-the-expiry-date). |
 | **Security** | The [security report](Security-Report). The number is the count of entries with at least one finding. |
 | Folders | The folders (KDBX groups) of the vault. The number is the count of entries directly in that folder. See [Folders and recycle bin](Folders-and-Recycle-Bin). |
 | Recycle bin | Deleted entries. Always the last folder. |
@@ -102,7 +103,7 @@ The table title shows the current view, for example **All entries**, a folder na
 
 Each row shows:
 
-- The entry's icon, title and folder path. Badges mark expired entries (**Expired**) and entries created from a template (the template name).
+- The entry's icon, title and folder path. Badges mark expired entries (**Expired**), entries expiring soon (for example **Expires in 5 days**, *since 0.22*) and entries created from a template (the template name).
 - Up to three tags. More tags are shown as "+*n*". Each tag has its own fixed colour, in the list, in the sidebar and in the entry form. *Since 0.15.*
 - The optional columns **Username**, **Password**, **TOTP**, **Modified** and **Website**.
 

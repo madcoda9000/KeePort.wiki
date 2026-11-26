@@ -123,7 +123,7 @@ The template definitions are entries in the templates folder. They open read-onl
 *Since 0.9.*
 
 1. Open the entry.
-2. Choose a date in **Expires**.
+2. Choose a date in **Expires**, or click one of **in 1 / 3 / 6 / 12 months** below the field (*since 0.22*).
 3. Save the entry.
 
 To remove the expiry date, clear the field and save.
@@ -135,6 +135,17 @@ From that date on:
 - the [security report](Security-Report) counts it under **Expired**.
 
 KeePass apps show the entry as expired, too.
+
+### Reminder before the expiry date
+
+*Since 0.22.* Within 30 days before the expiry date (your choice under [Account settings → Vault](Account-Settings#vault-preferences), 0 turns it off):
+
+- the entry shows an amber badge such as **Expires in 5 days**, **Expires tomorrow** or **Expires today**,
+- the sidebar shows the **Expiring soon** view with all such entries,
+- after unlocking, the notice says how many entries expire soon; **Show them** opens the view,
+- the [security report](Security-Report) counts them under **Expiring soon**.
+
+Expiry dates are read only in your browser; the server does not learn them.
 
 ## Attachments
 

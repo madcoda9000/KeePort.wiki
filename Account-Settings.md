@@ -78,6 +78,10 @@ The e-mails name the time, browser and IP address, never a password. If you did 
 
 Click **Save preferences** to save them.
 
+### Expiry reminder
+
+*Since 0.22.* **Expiry reminder (days)** decides how many days before its expiry date an entry is marked and listed under **Expiring soon** (default 30, 0–365, 0 turns it off). See [Entries](Entries#reminder-before-the-expiry-date).
+
 ### Clipboard clearing
 
 - After each copy, KeePort tells you when the clipboard is cleared, for example "Password copied. The clipboard is cleared in 30 seconds."

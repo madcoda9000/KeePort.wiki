@@ -29,6 +29,7 @@ You can open, edit and fix the entries directly from this list. The report updat
 | **Old** | Password not changed for over a year | The current password was set more than 365 days ago. |
 | **Empty** | Username but no password | The entry has a username but no password. |
 | **Expired** | Expiry date has passed | The entry's expiry date is today or earlier. |
+| **Expiring soon** | Expires within your reminder period | *Since 0.22.* The expiry date is within the days set under [Account settings](Account-Settings#vault-preferences) (30 by default). |
 | **Breached** | Found in known data breaches | Have I Been Pwned knows the password from a data breach. Only with the opt-in breach check. |
 
 The report only looks at regular entries. Entry templates and entries in the recycle bin are left out. Entries without a password only count for **Empty** (if they have a username) and **Expired**.
@@ -105,5 +106,6 @@ The service sees your IP address and the 5-character prefixes. It cannot tell wh
 | Old | Change the password if the account is important. |
 | Empty | Add the password, or remove the username if the entry needs none. |
 | Expired | Change the password and set a new expiry date, or clear the date. See [Entries](Entries#expiry-date). |
+| Expiring soon | Plan the change, e.g. order a new card; then set a new date with **in 12 months**. |
 
 After you change a password, the old one stays in the entry history. To remove it from there, delete the old version. See [History and tags](History-and-Tags#delete-a-version).

@@ -114,6 +114,17 @@ See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts
 - The SMTP password is encrypted with ASP.NET Core Data Protection; the key is in `/data/keys`. Queued e-mails lose their content as soon as they are sent and are deleted after 7 days.
 - Your mail provider sees who receives which e-mail from KeePort, like for any e-mail.
 
+## Two-factor sign-in
+
+*Since 0.20.*
+
+- TOTP follows RFC 6238 (HMAC-SHA1, 30 seconds, 6 digits); codes one step before or after are accepted, and each code works only once.
+- The TOTP secret is encrypted with ASP.NET Core Data Protection (key in `/data/keys`). Recovery codes (80 random bits each), e-mail codes and the token between password and code are stored only as SHA-256 hashes.
+- The QR code is drawn in the browser; the secret is not sent to any other service.
+- After a correct password there is no session yet; it follows only after the code. Five wrong codes or 10 minutes end the attempt, and wrong codes count as failed sign-ins.
+- Turning a factor on or off needs the account password; the owner is told by e-mail. While codes by e-mail are on, the address cannot be changed, so a stolen session cannot move the second factor to another mailbox.
+- WebDAV app passwords are not affected; they are already per device and revocable.
+
 ## Network exposure
 
 - The admin console only answers on its own port and uses HTTPS with a self-signed certificate. Never make it reachable from the internet. See [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console)

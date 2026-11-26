@@ -14,6 +14,18 @@ The web vault is the browser part of KeePort. You sign in with your KeePort acco
 
 This is your KeePort account password, not the master password of a vault. To change it, see [Account settings](Account-Settings).
 
+### Two-factor sign-in
+
+*Since 0.20.* If your account uses [two-factor sign-in](Account-Settings#two-factor-sign-in), KeePort then asks for a 6-digit code:
+
+- enter the code from your authenticator app and click **Sign in**, or
+- click **Send a code by e-mail instead** (if you turned on codes by e-mail), **Send code**, and enter the code from the e-mail (valid for 10 minutes), or
+- click **Use a recovery code** and enter one of your recovery codes.
+
+After five wrong codes, or after 10 minutes, start again with your password.
+
+![Two-factor sign-in](images/vault-2fa-sign-in.webp)
+
 ### Forgot password?
 
 *Since 0.19.* If your administrator has set up e-mail and your address is [confirmed](Account-Settings#confirm-your-e-mail-address):
@@ -22,7 +34,7 @@ This is your KeePort account password, not the master password of a vault. To ch
 2. Enter your username or e-mail address and click **Send link**.
 3. Open the link in the e-mail (valid for 30 minutes, works once) and choose a new password.
 
-KeePort always shows the same answer, whether an account matches or not. Resetting signs you out everywhere. Your vaults' master passwords do not change. Administrator accounts cannot be reset by e-mail; another administrator sets a new password.
+KeePort always shows the same answer, whether an account matches or not. If your account uses an authenticator app, the page also asks for a code from it or a recovery code (*since 0.20*). Resetting signs you out everywhere. Your vaults' master passwords do not change. Administrator accounts cannot be reset by e-mail; another administrator sets a new password.
 
 ### Invitation link
 

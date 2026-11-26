@@ -222,6 +222,12 @@ The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **Ne
 - A new password signs the account out everywhere: open sessions in the web vault end at once. *Since 0.14.2.* WebDAV app passwords are separate and keep working; revoke them under [WebDAV credentials](#webdav-credentials) if a device was lost. If you reset your own password, you stay signed in in the current browser.
 - The last enabled administrator cannot be disabled or changed to **User**.
 
+### Two-factor sign-in of an account
+
+*Since 0.20.* The **2FA** column shows **On** for accounts that sign in with a second factor. If a user lost their phone and recovery codes, click **Reset 2FA** and confirm: the authenticator app, codes by e-mail and recovery codes of the account are turned off, and it is signed out everywhere. The user signs in with the password alone and can set up a second factor again. The user gets an e-mail about the reset.
+
+![Users with the 2FA column](images/admin-users.webp)
+
 ### Delete an account
 
 1. Click **Delete** in the row.
@@ -286,6 +292,17 @@ Server-wide settings.
 
 **Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes.
 
+### Two-factor sign-in
+
+*Since 0.20.* Rules for [two-factor sign-in](Account-Settings#two-factor-sign-in):
+
+- **Required:** *Administrators must set up two-factor sign-in* and/or *Users must set up two-factor sign-in* (both off by default). Accounts without a second factor see only the setup after signing in.
+- **Codes by e-mail:** whether administrators (off by default) and users (on by default) may use codes by e-mail. When you turn it off, e-mail codes stop counting as second factor for those accounts.
+
+![Two-factor rules](images/admin-2fa-settings.webp)
+
+If you are the only administrator and lost both your phone and your recovery codes, run `keeport-admin reset-mfa <username>` in the container, see [FAQ](FAQ-and-Troubleshooting#i-lost-my-phone-with-the-authenticator-app).
+
 ### Rate limits
 
 Limits are counted in requests per minute per IP address. Changes take effect immediately and survive restarts.
@@ -346,6 +363,7 @@ Your own admin account is managed from the sidebar, not from **Settings**.
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
 - To get [admin warnings](#e-mail), confirm your address: **Send code**, enter the code from the e-mail, **Confirm** (*since 0.19*). You can also choose to be told about sign-ins from a new browser.
+- To protect your admin account with an authenticator app, use **Two-factor sign-in** (*since 0.20*), as described in [Account settings](Account-Settings#two-factor-sign-in).
 4. To change the language of the admin console, pick it under **Language** (*since 0.17*). It is saved right away and works as described in [Account settings → Language](Account-Settings#language).
 
 ## Audit log

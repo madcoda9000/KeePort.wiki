@@ -110,6 +110,36 @@ If the two new passwords differ, KeePort says "New passwords do not match." If t
 
 To change a vault's master password, use a desktop KeePass app. The web vault has no option for it.
 
+## Two-factor sign-in
+
+*Since 0.20.* A second factor protects your account if someone learns your password: after the password, KeePort asks for a 6-digit code. WebDAV app passwords in KeePass apps are not affected.
+
+### Authenticator app
+
+1. Under **Two-factor sign-in → Authenticator app**, click **Set up** and enter your account password.
+2. Scan the QR code with an authenticator app such as Aegis, 2FAS, Google Authenticator or KeePassXC, or type in the **Key**.
+3. Enter the 6-digit code the app shows in **Code from the app** and click **Turn on**.
+
+![Setting up an authenticator app](images/vault-2fa-setup.webp)
+
+### Codes by e-mail
+
+If your administrator allows it and your [address is confirmed](#confirm-your-e-mail-address), **Codes by e-mail → Turn on** (with your account password) sends a code to your address at each sign-in. E-mail is weaker than an authenticator app: whoever can read your mailbox and knows your password can sign in. While codes by e-mail are on, your e-mail address cannot be changed; turn them off first.
+
+### Recovery codes
+
+When you turn on your first factor, KeePort shows **10 recovery codes** once. **Copy** them or **Download as .txt** and keep them somewhere safe, for example as an entry in a vault. Each code works once, in place of a code from the app or the e-mail. **Create new codes** (with your account password) replaces them all; the profile shows how many are left.
+
+![Recovery codes](images/vault-2fa-recovery-codes.webp)
+
+### Turn it off
+
+**Turn off** needs your account password; for the authenticator app also a code from it or a recovery code. If your administrator requires two-factor sign-in, the last factor cannot be turned off. You get an e-mail about every change.
+
+### Required by your administrator
+
+If your administrator requires a second factor and you have none, KeePort shows **Set up two-factor sign-in** right after you sign in. Set up the authenticator app (or confirm your address and turn on codes by e-mail), then click **Continue**. Until then nothing else works.
+
 ## Recent sign-ins
 
 *Since 0.16.*

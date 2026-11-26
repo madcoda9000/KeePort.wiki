@@ -122,7 +122,7 @@ These are conflict copies. Each one is a save that arrived after someone else ha
 
 ### Can I get back an older version of a vault file?
 
-Not from KeePort. The server keeps only the current file of each vault. Use your backups for older file versions. Older versions of single entries are kept inside the vault as entry history (see [History and tags](History-and-Tags)).
+Yes (*since 0.18*). Every save keeps the previous state on the server. An administrator opens **Vault files → Versions** for the vault and downloads or restores the version — see [Vault versions](Admin-Console#vault-versions). By default the last 30 versions of each vault are kept, for at most 90 days. For older states, use your backups. Older versions of single entries are also kept inside the vault as entry history (see [History and tags](History-and-Tags)).
 
 ### I deleted a vault by mistake
 

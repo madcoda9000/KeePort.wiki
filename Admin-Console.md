@@ -94,6 +94,27 @@ Renaming does not change the encrypted contents. KeePass apps that use the old W
 
 Click the download button in the vault's row. You get the encrypted `.kdbx` file, which any KeePass app can open with the master password. This also works for deleted vaults.
 
+### Vault versions
+
+*Since 0.18.*
+
+Every save keeps the previous state of the vault file on the server: saves from the web vault, from KeePass apps over WebDAV, and restores. Click **Versions** in the vault's row to see them.
+
+![Vault versions](images/admin-vault-versions.webp)
+
+| Column | Meaning |
+|---|---|
+| **Revision** | The revision number. The first row is the **Current** one. |
+| **Saved** | How long ago; hover for the exact time. |
+| **By** | The account that saved it. |
+| **Via** | How it was saved: *Web vault*, *WebDAV · <app password>*, *Upload* or *Restore of revision n*. Versions saved before 0.18 show *Unknown*. |
+| **Size** | The size of the encrypted file. |
+
+- The download button saves that version as `<name>-r<revision>.kdbx`. Open it in any KeePass app with the master password that was valid at that time — for example to copy a single entry back.
+- **Restore** saves the version's content as a **new revision**. KeePass apps see the change and load it on their next sync; users who have the vault open in the web vault click **Reload**. The state before the restore stays in the list, so a restore can be undone. Restores are logged as `VaultVersionRestored`.
+
+How many versions are kept is set under [Settings → Vault versions](#vault-versions-retention). If the server cannot keep the previous state (for example because the disk is full), it refuses the save and leaves the vault unchanged; the app reports an error and can try again later.
+
 ### Delete and restore a vault
 
 Deleting is a soft delete. The file stays on the server and can be restored.
@@ -257,6 +278,19 @@ To change them:
 
 A client that goes over a limit gets `429 Too Many Requests` and has to wait. Behind a reverse proxy, [trust the proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) first; otherwise all devices share one quota.
 
+### Vault versions retention
+
+*Since 0.18.*
+
+The **Vault versions** card sets how many [earlier versions](#vault-versions) are kept:
+
+| Field | Meaning | Default |
+|---|---|---|
+| **Versions per vault** | The newest versions are kept. `0` turns versions off and deletes the kept ones. | 30 |
+| **Keep versions for (days)** | Older versions are removed once a day. `0` keeps them regardless of age. | 90 |
+
+The card also shows how much space the kept versions use. Versions are stored in `/data/vault-versions`, so a backup of the data folder includes them. Changes are logged as `VersionSettingsChanged`.
+
 ### Audit log retention
 
 *Since 0.16.*
@@ -308,9 +342,9 @@ Open **Logs → Audit log** (clicking **Logs** opens it directly). The page show
 | Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted` |
 | Own account | `PasswordChanged`, `EmailChanged`, `SettingsChanged` |
 | Users | `UserCreated`, `UserRoleChanged`, `UserDisabled`, `UserEnabled`, `UserPasswordReset`, `UserDeleted` |
-| Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded` |
+| Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded`, `VaultVersionRestored` |
 | WebDAV | `AppPasswordCreated`, `AppPasswordRevoked` |
-| Settings | `RateLimitsChanged`, `AuditRetentionChanged` |
+| Settings | `RateLimitsChanged`, `AuditRetentionChanged`, `VersionSettingsChanged` |
 
 | Column | Meaning |
 |---|---|

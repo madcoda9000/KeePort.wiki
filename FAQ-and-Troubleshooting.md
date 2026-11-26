@@ -181,6 +181,12 @@ An administrator already exists. Sign in at `/admin`.
 
 That is the address of your reverse proxy. Set `KEEPORT_TRUSTED_PROXIES=gateway` if the proxy runs on the same host, otherwise add its address. See [Trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy).
 
+### Devices in my Wi-Fi show my own public IP in the WebDAV log
+
+Your proxy setting works. The device uses the public name of KeePort even at home, so the request goes to your router, which sends it back to the NAS (*NAT reflection*) and replaces the device's address with your public IP. On mobile data the log shows the device's real address.
+
+To see the LAN addresses, let your home network resolve the public name to the NAS's LAN IP (local DNS, e.g. a host override in OPNsense, Pi-hole or AdGuard Home). The certificate stays valid and the apps need no change. On Android, set **Private DNS** to *Automatic* or *Off*, otherwise the phone bypasses your local DNS. Step-by-step: [Devices at home show your own public IP](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#devices-at-home-show-your-own-public-ip).
+
 ### After an update the browser still shows the old version
 
 *Fixed in 0.6.1.* Since then a new release appears on the next page load. Check the version badge in the sidebar. If it still shows the old version, reload the page.

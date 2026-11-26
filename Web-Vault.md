@@ -14,9 +14,13 @@ The web vault is the browser part of KeePort. You sign in with your KeePort acco
 
 This is your KeePort account password, not the master password of a vault. To change it, see [Account settings](Account-Settings).
 
+### Sign in with a passkey
+
+*Since 0.21.* If you added a [passkey](Account-Settings#passkeys), click **Sign in with a passkey** instead and confirm with your fingerprint, face, device PIN or security key. You need neither username nor password.
+
 ### Two-factor sign-in
 
-*Since 0.20.* If your account uses [two-factor sign-in](Account-Settings#two-factor-sign-in), KeePort then asks for a 6-digit code:
+*Since 0.20.* If your account uses [two-factor sign-in](Account-Settings#two-factor-sign-in), KeePort then asks for a passkey (**Continue with passkey**, *since 0.21*) or a 6-digit code:
 
 - enter the code from your authenticator app and click **Sign in**, or
 - click **Send a code by e-mail instead** (if you turned on codes by e-mail), **Send code**, and enter the code from the e-mail (valid for 10 minutes), or

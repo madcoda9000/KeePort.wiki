@@ -125,6 +125,14 @@ See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts
 - Turning a factor on or off needs the account password; the owner is told by e-mail. While codes by e-mail are on, the address cannot be changed, so a stolen session cannot move the second factor to another mailbox.
 - WebDAV app passwords are not affected; they are already per device and revocable.
 
+### Passkeys
+
+*Since 0.21.*
+
+- Passkeys use WebAuthn, checked on the server with the fido2-net-lib library. KeePort stores only the public key, the signature counter and the domain; the private key never leaves the device or password manager.
+- A passkey is bound to its domain, so a look-alike phishing site cannot use it. Each sign-in ceremony works once within 5 minutes; a signature counter that does not go up (a sign of a copied key) is refused.
+- Signing in without a password requires user verification (fingerprint, face or PIN). Attestation is not requested, so KeePort does not learn the device model.
+
 ## Network exposure
 
 - The admin console only answers on its own port and uses HTTPS with a self-signed certificate. Never make it reachable from the internet. See [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console)

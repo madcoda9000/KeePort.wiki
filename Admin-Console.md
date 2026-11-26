@@ -224,7 +224,7 @@ The **Accounts** table shows **User** (with email), **Role**, **Disabled**, **Ne
 
 ### Two-factor sign-in of an account
 
-*Since 0.20.* The **2FA** column shows **On** for accounts that sign in with a second factor. If a user lost their phone and recovery codes, click **Reset 2FA** and confirm: the authenticator app, codes by e-mail and recovery codes of the account are turned off, and it is signed out everywhere. The user signs in with the password alone and can set up a second factor again. The user gets an e-mail about the reset.
+*Since 0.20.* The **2FA** column shows **On** for accounts that sign in with a second factor. If a user lost their phone and recovery codes, click **Reset 2FA** and confirm: the passkeys (*since 0.21*), the authenticator app, codes by e-mail and recovery codes of the account are removed or turned off, and it is signed out everywhere. The user signs in with the password alone and can set up a second factor again. The user gets an e-mail about the reset.
 
 ![Users with the 2FA column](images/admin-users.webp)
 
@@ -359,7 +359,7 @@ If the card shows **Docker volume** or **Not mounted**, follow [Move data from t
 
 Your own admin account is managed from the sidebar, not from **Settings**.
 
-1. Click **Profile** in the sidebar footer. The **Account settings** window opens, with the areas **Account** (email, language), **Security** (password, two-factor sign-in) and **Notifications** (*since 0.20.1*).
+1. Click **Profile** in the sidebar footer. The **Account settings** window opens, with the areas **Account** (email, language), **Password**, **Two-factor sign-in** (passkeys, authenticator app; *since 0.21*) and **Notifications** (*since 0.20.1*). Passkeys need the admin console under a domain name with a valid certificate; on `https://<IP>:8081` the profile explains why they are missing.
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
 - To get [admin warnings](#e-mail), confirm your address: **Send code**, enter the code from the e-mail, **Confirm** (*since 0.19*). You can also choose to be told about sign-ins from a new browser.

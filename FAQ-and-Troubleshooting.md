@@ -22,9 +22,13 @@ The new password must have at least 10 characters and must not equal the usernam
 
 Another administrator can reset it under **Users**. KeePort has no password reset by email, so a second administrator account is a useful fallback.
 
+### "Sign in with a passkey" is missing, or passkeys "need a domain name"
+
+*Since 0.21.* Browsers offer passkeys only on an address with a domain name and HTTPS (or `localhost`), not on an IP address such as `https://192.168.1.20:8081`. Open KeePort with its domain, e.g. `https://vault.example.com`. If passkeys fail behind your reverse proxy with "The passkey could not be checked", your administrator sets `KEEPORT_PASSKEY_RP_ID` and `KEEPORT_PASSKEY_ORIGINS` (see the deployment guide).
+
 ### I lost my phone with the authenticator app
 
-*Since 0.20.* Sign in with one of your **recovery codes** (**Use a recovery code** on the second sign-in step), then turn off the authenticator app in your profile and set it up again on the new phone.
+*Since 0.20.* If you have a [passkey](Account-Settings#passkeys) on another device, sign in with it. Otherwise sign in with one of your **recovery codes** (**Use a recovery code** on the second sign-in step), then turn off the authenticator app in your profile and set it up again on the new phone.
 
 Without recovery codes, an administrator clicks **Reset 2FA** for your account under **Users**. If you are the only administrator, run on the server:
 

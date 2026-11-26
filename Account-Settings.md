@@ -10,7 +10,8 @@ The window **Account settings** opens. *Since 0.20.1* it has a menu on the left 
 | Area | Contents |
 |---|---|
 | **Account** | [Contact information](#contact-information) with e-mail confirmation, [Language](#language) |
-| **Security** | [Change account password](#change-account-password), [Two-factor sign-in](#two-factor-sign-in) |
+| **Password** | [Change account password](#change-account-password) |
+| **Two-factor sign-in** | [Passkeys](#passkeys), [Authenticator app](#authenticator-app), [codes by e-mail](#codes-by-e-mail), [recovery codes](#recovery-codes) (*since 0.21* split from **Security**) |
 | **Sign-ins** | [Recent sign-ins](#recent-sign-ins) |
 | **Notifications** | [E-mail notifications](#e-mail-notifications) |
 | **Vault** | [Vault preferences](#vault-preferences): auto-lock, clipboard, website icons, breach check |
@@ -123,6 +124,21 @@ To change a vault's master password, use a desktop KeePass app. The web vault ha
 ## Two-factor sign-in
 
 *Since 0.20.* A second factor protects your account if someone learns your password: after the password, KeePort asks for a 6-digit code. WebDAV app passwords in KeePass apps are not affected.
+
+### Passkeys
+
+*Since 0.21.* A passkey signs you in with your fingerprint, face or device PIN, a password manager with passkeys, or a security key — no password to type, and it cannot be phished, because the browser only uses it on the right address.
+
+1. Under **Two-factor sign-in → Passkeys**, click **Add a passkey**.
+2. Enter your account password and a **Name** (suggested from your browser, e.g. "Chrome on Windows").
+3. Click **Add a passkey** and confirm in the dialog of your browser or device.
+
+The list shows each passkey with the domain it works on, when it was added and last used. **Remove** (with your account password) deletes it in KeePort; also delete it on the device or in the password manager.
+
+- **Sign in with a passkey** on the sign-in page needs neither username nor password.
+- If you sign in with your password, KeePort then asks for the passkey (**Continue with passkey**). With a passkey, the password alone is no longer enough.
+- Passkeys need the address with a **domain name and HTTPS**. On an IP address (often the admin console) the browser cannot use them, and the profile says so.
+- A passkey works only on the domain it was created on. Your first second factor (passkey, app or e-mail) creates the [recovery codes](#recovery-codes).
 
 ### Authenticator app
 

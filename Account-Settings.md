@@ -71,6 +71,14 @@ If the two new passwords differ, KeePort says "New passwords do not match." If t
 
 To change a vault's master password, use a desktop KeePass app. The web vault has no option for it.
 
+## Recent sign-ins
+
+*Since 0.16.*
+
+At the bottom of the account settings, **Recent sign-ins** lists the last 20 sign-in attempts on your account, newest first: successful ones with a green check, failed ones with a red cross, each with time, browser and IP address.
+
+If you see a sign-in that was not you, change your account password right away and tell your administrator. Failed attempts alone usually mean someone mistyped or tried your username; the [rate limits](Admin-Console#rate-limits) slow down guessing.
+
 ## Colour theme
 
 The colour theme is not part of the account settings. Use the **Dark mode** / **Light mode** button in the header of the web vault. The choice is stored in the current browser only. Until you choose, KeePort follows your system's light or dark setting. See [Web vault](Web-Vault#header).

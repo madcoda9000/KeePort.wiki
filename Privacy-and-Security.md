@@ -102,6 +102,7 @@ See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts
 
 - The WebDAV log records method, path, status, credential, client IP, `If-Match`, `Depth`, `Destination`, `Overwrite`, size and duration. It never records passwords or file contents. Administrators see the latest 5,000 requests.
 - Sign-ins are counted per hour without names, IP addresses or passwords, and the counts are kept for 30 days.
+- The audit log (*since 0.16*) records who signed in and who changed users, vaults, permissions, app passwords and settings: time, action, account name, target, a short detail, IP address and browser. It never records passwords, tokens or vault contents. At a failed sign-in the typed username is stored, even if no such account exists. Entries are kept for 365 days by default (adjustable, at most 50,000 entries) and only administrators can read them. Every user sees their own last 20 sign-in attempts in the [account settings](Account-Settings#recent-sign-ins).
 
 ## Network exposure
 

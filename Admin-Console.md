@@ -10,7 +10,7 @@ The admin console is where administrators manage KeePort: vault files, users, pe
 
 ## Layout
 
-- The sidebar lists **Dashboard**, **Vault files**, **Users**, **WebDAV credentials**, **Settings** and **Logs** (with **WebDAV logs** below it).
+- The sidebar lists **Dashboard**, **Vault files**, **Users**, **WebDAV credentials**, **Settings** and **Logs** (with **Audit log** and **WebDAV logs** below it).
 - The sidebar header shows the running KeePort version.
 - The sidebar footer shows your account and the **Profile** button.
 - The top bar has a light/dark mode button and **Sign out**.
@@ -257,6 +257,12 @@ To change them:
 
 A client that goes over a limit gets `429 Too Many Requests` and has to wait. Behind a reverse proxy, [trust the proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) first; otherwise all devices share one quota.
 
+### Audit log retention
+
+*Since 0.16.*
+
+The **Audit log** card sets how many days the [audit log](#audit-log) keeps its entries: 1 to 3650 days, default 365. Whatever the setting, at most the newest 50,000 entries are kept. A shorter value deletes older entries as soon as you click **Save retention**. The change itself is logged as `AuditRetentionChanged`.
+
 ### Data storage
 
 *Since 0.6.*
@@ -281,6 +287,46 @@ Your own admin account is managed from the sidebar, not from **Settings**.
 1. Click **Profile** in the sidebar footer. The **Account settings** dialog opens.
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
+
+## Audit log
+
+*Since 0.16.*
+
+Open **Logs → Audit log** (clicking **Logs** opens it directly). The page shows who signed in and who changed users, vaults, permissions, WebDAV app passwords and settings, and when. Passwords, tokens and vault contents are never logged.
+
+![Audit log page](images/admin-audit-log.webp)
+
+**Counts.** Four tiles at the top show all retained entries, the entries of the last 24 hours and the last 7 days, and the failed sign-ins of the last 24 hours. If there are failed sign-ins, **Show** lists them.
+
+**Filters.** Narrow the list by **User** (part of the name), **Action**, **Area**, a date range (**From**, **To**, whole days), **Search** (target, details, IP address) and **Only failed actions**, then click **Search**. **Reset** clears all filters.
+
+**Action tags.** Every entry has an action tag, shown as a badge. Failed actions are red, the others have the colour of their area. Click a badge to show only entries with that tag.
+
+| Area | Action tags |
+|---|---|
+| Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted` |
+| Own account | `PasswordChanged`, `EmailChanged`, `SettingsChanged` |
+| Users | `UserCreated`, `UserRoleChanged`, `UserDisabled`, `UserEnabled`, `UserPasswordReset`, `UserDeleted` |
+| Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded` |
+| WebDAV | `AppPasswordCreated`, `AppPasswordRevoked` |
+| Settings | `RateLimitsChanged`, `AuditRetentionChanged` |
+
+| Column | Meaning |
+|---|---|
+| **Time** | When it happened, with seconds. |
+| **User** | Who did it. At a failed sign-in with a name that does not exist, the typed name is shown with *(unknown)*. |
+| **Action** | The action tag. |
+| **Target** | The user, vault, app password or setting acted on; for sign-ins *Web vault* or *Admin console*. |
+| **Details** | For example `anna: none → read-write`, `Web vault · revision 12`, `WebDAV · Pixel 8 · revision 13`, `Wrong password`, `365 → 180 days`. Hover to see long text in full. |
+| **IP address** | The device's address. Hover to see the browser or app. |
+
+Some details worth knowing:
+
+- `VaultSaved` appears once for every saved revision, whether it came from the web vault or a KeePass app. `VaultConflictCopy` (red) means a save arrived for an older version and was kept as a [conflict copy](#conflict-copies).
+- A failed sign-in names the reason: *Unknown username*, *Wrong password*, *Account disabled*, *Administrator account* (an admin tried the web vault) or *Not an administrator account*.
+- **Export CSV** downloads all entries that match the current filters. Times are in UTC.
+
+The list is paged on the server; choose 25, 50 or 100 rows per page. How long entries are kept is set under [Settings → Audit log retention](#audit-log-retention).
 
 ## WebDAV logs
 

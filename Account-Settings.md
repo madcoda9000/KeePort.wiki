@@ -1,13 +1,30 @@
-The account settings hold the preferences of your KeePort account: your contact email address, how the web vault behaves (auto-lock, clipboard clearing, website icons, breach check) and your account password. The settings are stored on the server for your account, so they apply in every browser you sign in with. They never contain anything from inside a vault.
+The account settings hold the preferences of your KeePort account: your contact email address, the interface language, how the web vault behaves (auto-lock, clipboard clearing, website icons, breach check) and your account password. The settings are stored on the server for your account, so they apply in every browser you sign in with. They never contain anything from inside a vault.
 
 ## Open the account settings
 
 1. Sign in to the web vault.
 2. Click **Profile** at the bottom of the sidebar.
 
-The dialog **Account settings** opens. It has three sections, each with its own save button. Only the section whose button you click is saved.
+The dialog **Account settings** opens. Each section has its own save button, and only the section whose button you click is saved. The language is saved as soon as you pick one.
 
 ![Account settings](images/vault-account-settings.webp)
+
+## Language
+
+*Since 0.17.*
+
+KeePort can be used in **English**, **German** (Deutsch) and **French** (Français). Choose under **Language**:
+
+| Option | Effect |
+|---|---|
+| **Automatic** | Follows the language of your browser; English if the browser prefers none of the three. The option shows which language that currently is. |
+| **Deutsch**, **English**, **Français** | Always this language. |
+
+The choice is saved immediately and stored on your account, so it applies in every browser you sign in with — in the web vault and, for administrators, in the admin console. Dates, times and numbers follow the language too.
+
+Before you sign in, use the language menu at the top right of the sign-in page. The browser remembers that choice; once you sign in, a language stored on your account takes precedence.
+
+Contents of your vaults are never translated: entry titles, folder names and field names stay exactly as they are in the KDBX file.
 
 ## Contact information
 

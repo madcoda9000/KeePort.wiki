@@ -22,6 +22,8 @@ On the first start, KeePort writes a one-time setup token to the container log.
    Use `sudo` on Synology. In Container Manager you find it under **Container → keeport → Log**.
 2. Open the admin console with **`https://`**: `https://<host>:8081/admin`.
 3. Your browser warns about the self-signed certificate. This is expected. Accept it once (see [the admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning)).
+
+   To use KeePort in German or French, pick the language in the menu at the top right of the page (*since 0.17*). Later you can change it under **Profile → Language**.
 4. The page **Initial setup** opens. Enter:
    - **Setup token** – the token from the log.
    - **Username** – 3 to 64 characters: letters, digits, `.`, `_`, `-` and `@`.

@@ -287,6 +287,7 @@ Your own admin account is managed from the sidebar, not from **Settings**.
 1. Click **Profile** in the sidebar footer. The **Account settings** dialog opens.
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
+4. To change the language of the admin console, pick it under **Language** (*since 0.17*). It is saved right away and works as described in [Account settings → Language](Account-Settings#language).
 
 ## Audit log
 

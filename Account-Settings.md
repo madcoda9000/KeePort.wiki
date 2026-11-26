@@ -5,7 +5,17 @@ The account settings hold the preferences of your KeePort account: your contact 
 1. Sign in to the web vault.
 2. Click **Profile** at the bottom of the sidebar.
 
-The dialog **Account settings** opens. Each section has its own save button, and only the section whose button you click is saved. The language is saved as soon as you pick one.
+The window **Account settings** opens. *Since 0.20.1* it has a menu on the left (a row at the top on narrow screens), and only the chosen area is shown:
+
+| Area | Contents |
+|---|---|
+| **Account** | [Contact information](#contact-information) with e-mail confirmation, [Language](#language) |
+| **Security** | [Change account password](#change-account-password), [Two-factor sign-in](#two-factor-sign-in) |
+| **Sign-ins** | [Recent sign-ins](#recent-sign-ins) |
+| **Notifications** | [E-mail notifications](#e-mail-notifications) |
+| **Vault** | [Vault preferences](#vault-preferences): auto-lock, clipboard, website icons, breach check |
+
+Each section has its own save button, and only the section whose button you click is saved. The language is saved as soon as you pick one.
 
 ![Account settings](images/vault-account-settings.webp)
 

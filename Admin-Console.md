@@ -359,7 +359,7 @@ If the card shows **Docker volume** or **Not mounted**, follow [Move data from t
 
 Your own admin account is managed from the sidebar, not from **Settings**.
 
-1. Click **Profile** in the sidebar footer. The **Account settings** dialog opens.
+1. Click **Profile** in the sidebar footer. The **Account settings** window opens, with the areas **Account** (email, language), **Security** (password, two-factor sign-in) and **Notifications** (*since 0.20.1*).
 2. To change your email, edit **Email address** and click **Save email**.
 3. To change your password, enter **Current password**, **New password** and **Confirm new password**, then click **Change password**.
 - To get [admin warnings](#e-mail), confirm your address: **Send code**, enter the code from the e-mail, **Confirm** (*since 0.19*). You can also choose to be told about sign-ins from a new browser.

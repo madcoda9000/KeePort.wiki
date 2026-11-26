@@ -73,7 +73,7 @@ The table title shows the current view, for example **All entries**, a folder na
 Each row shows:
 
 - The entry's icon, title and folder path. Badges mark expired entries (**Expired**) and entries created from a template (the template name).
-- Up to three tags. More tags are shown as "+*n*".
+- Up to three tags. More tags are shown as "+*n*". Each tag has its own fixed colour, in the list, in the sidebar and in the entry form. *Since 0.15.*
 - The optional columns **Username**, **Password**, **TOTP**, **Modified** and **Website**.
 
 A warning sign next to the password means the password is weak, used in several entries or found in data breaches. Hover over it to see which. See [Security report](Security-Report).

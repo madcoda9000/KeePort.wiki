@@ -151,7 +151,7 @@ The table and the form show an icon for each entry:
 
 1. If the vault contains an icon for the entry (for example a favicon that KeePassXC downloaded), KeePort shows it. *Since 0.11.*
 2. Otherwise, if **Load website icons** is on in your [account settings](Account-Settings), your browser loads the site's favicon directly from the site.
-3. Otherwise a key symbol is shown.
+3. Otherwise the entry list shows the first letter of the title on a coloured tile; the colour always stays the same for a title. *Since 0.15.* The entry form shows a key symbol.
 
 ### Save the website icon
 

@@ -40,8 +40,9 @@ The server stores your vaults only as encrypted files. It never receives a maste
 4. [History and tags](History-and-Tags) – earlier versions of an entry and tags.
 5. [Password generator](Password-Generator) – random passwords and passphrases.
 6. [Security report](Security-Report) – weak, reused, old and breached passwords.
-7. [Account settings](Account-Settings) – your password, auto-lock, clipboard and other preferences.
-8. [KeePass apps](KeePass-Apps) – connect KeePass2Android and KeePassium via WebDAV.
+7. [Import and export](Import-and-Export) – move entries from another password manager, download a vault as CSV.
+8. [Account settings](Account-Settings) – your password, auto-lock, clipboard and other preferences.
+9. [KeePass apps](KeePass-Apps) – connect KeePass2Android and KeePassium via WebDAV.
 
 ### Background and help
 

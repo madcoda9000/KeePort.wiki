@@ -6,6 +6,7 @@ KeePort is built so that the server never needs to know what is inside your vaul
 - Your master password and key file never leave your device. Decryption, editing and re-encryption happen only in the browser or in the KeePass app.
 - A save sends the newly encrypted file back to the server. The server only checks that it is a KDBX file and that it is based on the current version.
 - Administrators manage files and access, but cannot open a vault without its master password.
+- Import and export files are read and created only in your browser (*since 0.24*). The server never receives a CSV or JSON file, only the encrypted vault when it is saved. An exported CSV file is not encrypted; delete it when you no longer need it. See [Import and export](Import-and-Export).
 
 This also means: **nobody can recover a forgotten master password**, not even the administrator. See [FAQ and troubleshooting](FAQ-and-Troubleshooting#i-forgot-the-master-password-of-a-vault).
 

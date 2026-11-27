@@ -14,6 +14,7 @@
 - [History and tags](History-and-Tags)
 - [Password generator](Password-Generator)
 - [Security report](Security-Report)
+- [Import and export](Import-and-Export)
 - [Account settings](Account-Settings)
 
 **Apps and security**

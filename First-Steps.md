@@ -116,4 +116,5 @@ The master password and key file stay in the browser. Continue with [Web vault](
 
 - [Admin console](Admin-Console) – all admin pages in detail.
 - [KeePass apps](KeePass-Apps) – connect phones.
+- [Import and export](Import-and-Export) – move entries from another password manager into a vault.
 - [Installation and updates](Installation-and-Updates) – backups and updates.

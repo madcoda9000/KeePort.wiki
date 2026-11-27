@@ -10,6 +10,8 @@ An entry holds one set of credentials: a title, username, password, website, not
 
 Your browser encrypts the vault and saves it. KeePort confirms with "Vault saved."
 
+To bring many entries from another password manager such as Bitwarden, 1Password or your browser, use **Import / Export → Import entries…** instead (*since 0.24*). See [Import and export](Import-and-Export).
+
 ## Edit an entry
 
 1. Double-click the entry in the table, or click its title.

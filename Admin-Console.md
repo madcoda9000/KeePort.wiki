@@ -269,7 +269,7 @@ The app that uses this credential can no longer connect. The row stays in the li
 
 ## Settings
 
-Server-wide settings.
+Server-wide settings. *Since 0.26.1* the page has a menu on the left with the areas **E-mail**, **Two-factor sign-in**, **Sharing secrets**, **Rate limits**, **Vault versions**, **Audit log** and **Data storage**; only the chosen area is shown on the right. On narrow screens the menu is a row above the area. The page remembers the last area while you stay signed in; the warning about the data storage opens **Data storage** directly.
 
 ![Settings page](images/admin-settings.webp)
 

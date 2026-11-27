@@ -37,6 +37,12 @@ Before you sign in, use the language menu at the top right of the sign-in page. 
 
 Contents of your vaults are never translated: entry titles, folder names and field names stay exactly as they are in the KDBX file.
 
+## Keyboard shortcuts
+
+*Since 0.25.*
+
+Below the language, **Keyboard shortcuts** turns the [keyboard shortcuts](Keyboard-Shortcuts) on or off. They are on by default. Turn them off if they get in the way of voice control or a screen reader. The choice is saved immediately and stored on your account; for administrators it applies to the admin console too.
+
 ## Contact information
 
 | Option | What it does |

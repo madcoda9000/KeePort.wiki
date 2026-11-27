@@ -15,6 +15,7 @@ The admin console is where administrators manage KeePort: vault files, users, pe
 - The sidebar footer shows your account and the **Profile** button.
 - The top bar has a light/dark mode button and **Sign out**.
 - Tables have a search field, sortable column headers and paging with 10, 20 or 50 rows per page.
+- *Since 0.25:* keyboard shortcuts – **?** shows them, **/** jumps to the search, **G** then **U** opens Users and so on. See [Keyboard shortcuts](Keyboard-Shortcuts#admin-console).
 
 If KeePort's data is stored in a Docker volume or not mounted at all, every page shows the warning **Your data may not be backed up**, with a link to the storage details and to the guide for moving the data to a folder.
 

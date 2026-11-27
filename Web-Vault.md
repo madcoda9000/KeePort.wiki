@@ -162,6 +162,8 @@ To change or turn off clipboard clearing, see [Account settings](Account-Setting
 
 A single click on a row only marks it. Buttons, links and checkboxes in the row work as usual. The entry opens in a panel on the right. See [Entries](Entries).
 
+With the keyboard: **↓** / **↑** move the mark, **Enter** opens the marked entry, **U**, **P** and **T** copy its username, password or TOTP code. See [Keyboard shortcuts](Keyboard-Shortcuts). *Since 0.25.*
+
 ## Open a website
 
 If an entry's website is an `http` or `https` address, the **Website** column shows an **Open website** button. It opens the site in a new tab. The entry form has the same button next to the **Website** field. *Since 0.11.*
@@ -192,7 +194,7 @@ You cannot add, edit, move or delete entries, and you cannot change folders or t
 
 | Action | How | Effect |
 |---|---|---|
-| Lock | Click **Lock vault**. | The decrypted data is discarded from this browser tab. You stay signed in and can unlock again. |
+| Lock | Click **Lock vault**, or press **Shift+L** (*since 0.25*). | The decrypted data is discarded from this browser tab. You stay signed in and can unlock again. |
 | Auto-lock | Leave the tab in the background. | After the auto-lock delay (5 minutes by default) the vault locks. Returning to the tab earlier cancels the timer. |
 | Sign out | Click **Sign out** in the header. | The vault is locked and your session ends. |
 

@@ -75,7 +75,7 @@ You can export with read access too: whoever can read a vault can already copy e
 3. Under **Entries**, choose **Whole vault** or the open folder **with subfolders**.
 4. Click **Download … entries**.
 
-The browser saves a file such as `family-export-2026-11-27.csv`.
+The browser saves a file such as `keeport-family-2026-11-27.csv`.
 
 ![Export dialog](images/vault-export.webp)
 

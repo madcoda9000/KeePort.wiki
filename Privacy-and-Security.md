@@ -20,6 +20,7 @@ This also means: **nobody can recover a forgotten master password**, not even th
 | WebDAV request metadata (method, path, status, credential, client IP, some headers, size, duration) | Anything inside a vault |
 | Sign-in counts per hour, without names or IP addresses | |
 | The host name of a website, only when a user clicks **Save website icon** | |
+| Shared secrets: label, owner, vault, validity, views, recipient address (if given) | The content of a shared secret and the key in its link |
 
 Account settings that you choose in the web vault, such as auto-lock time or whether website icons are loaded, are stored on the server with your account.
 
@@ -54,6 +55,7 @@ KeePort sends a strict Content-Security-Policy, so the pages can only load code 
 |---|---|
 | Admin console | Nothing. Images only from KeePort and data URLs. |
 | Web vault | HTTPS images (for opt-in website icons) and connections to `https://api.pwnedpasswords.com` (for the opt-in breach check). |
+| Page for shared secrets (`/s/…`) | Nothing. Images only from KeePort and data URLs; no forms may be sent anywhere. |
 | API and WebDAV | Nothing; these responses never render pages. |
 
 ## Accounts and roles
@@ -114,6 +116,16 @@ See [Conflict copies](Admin-Console#conflict-copies) and [How sync and conflicts
 - "Forgot password?" answers the same whether an account exists or not, works only for user accounts with a confirmed address, and is limited to 3 links per hour and account.
 - The SMTP password is encrypted with ASP.NET Core Data Protection; the key is in `/data/keys`. Queued e-mails lose their content as soon as they are sent and are deleted after 7 days.
 - Your mail provider sees who receives which e-mail from KeePort, like for any e-mail.
+
+## Sharing secrets
+
+*Since 0.26.* A [shared secret](Sharing-Secrets) is encrypted in the sender's browser with AES-256-GCM. The key is random (256 bits) and only in the part of the link after `#`; browsers do not send that part to the server, and it does not appear in reverse proxy logs.
+
+- With a recipient password, the key is derived from the link key and the password (Argon2id, 64 MiB). The server receives a separate proof derived from both and keeps only its hash; it hands out the ciphertext only for the right proof. So a wrong password does not use up a view, and ten wrong attempts lock the link.
+- The ciphertext is deleted after the last view, on expiry (checked every hour), on revocation and when a link is locked. The metadata (label, owner, vault, validity, views, recipient address) stays 30 days for the lists and the audit log.
+- **Link by e-mail from KeePort:** the server sees the key while it queues the e-mail, and so does the mail provider. This option therefore requires a recipient password, which KeePort never sends. The e-mail body is removed from the database as soon as it is sent.
+- **E-mail code:** the code is stored as a hash, is valid for 10 minutes, and at most five codes are sent per link.
+- The public routes are limited to 30 requests per minute and client address.
 
 ## Two-factor sign-in
 

@@ -184,6 +184,10 @@ At the bottom of the account settings, **Recent sign-ins** lists the last 20 sig
 
 If you see a sign-in that was not you, change your account password right away and tell your administrator. Failed attempts alone usually mean someone mistyped or tried your username; the [rate limits](Admin-Console#rate-limits) slow down guessing.
 
+## Shares
+
+*Since 0.26.* When sharing is allowed for you, **Shares** lists the links you created, with status and views, and lets you revoke active ones. See [Sharing secrets](Sharing-Secrets#your-shares).
+
 ## Colour theme
 
 The colour theme is not part of the account settings. Use the **Dark mode** / **Light mode** button in the header of the web vault. The choice is stored in the current browser only. Until you choose, KeePort follows your system's light or dark setting. See [Web vault](Web-Vault#header).

@@ -16,6 +16,7 @@
 - [Security report](Security-Report)
 - [Import and export](Import-and-Export)
 - [Keyboard shortcuts](Keyboard-Shortcuts)
+- [Sharing secrets](Sharing-Secrets)
 - [Account settings](Account-Settings)
 
 **Apps and security**

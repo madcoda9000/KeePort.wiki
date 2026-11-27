@@ -188,6 +188,10 @@ The KeePort server downloads the icon once from the site and passes it to your b
 
 Administrators can turn this download off. See [Privacy and security](Privacy-and-Security).
 
+## Share an entry
+
+*Since 0.26.* **Share…** creates an encrypted link for someone without a KeePort account, if your administrator allows sharing. See [Sharing secrets](Sharing-Secrets).
+
 ## Delete an entry
 
 *Since 0.11.*

@@ -308,6 +308,29 @@ Server-wide settings.
 
 If you are the only administrator and lost both your phone and your recovery codes, run `keeport-admin reset-mfa <username>` in the container, see [FAQ](FAQ-and-Troubleshooting#i-lost-my-phone-with-the-authenticator-app).
 
+### Sharing secrets
+
+*Since 0.26.* Rules for [sharing secrets](Sharing-Secrets) with people without an account. Administrators see only metadata; they cannot read shared secrets.
+
+| Setting | Meaning |
+|---|---|
+| **Who may share** | **Nobody (off)** (default), **All users**, or **Only users marked as allowed**. |
+| **Longest validity (days)** | 1 to 30, default 7. |
+| **Most views per link** | 1 to 20, default 5. |
+| **Always require a password for the recipient** | Every link needs a password. |
+| **KeePort may e-mail the link to the recipient** | The user can let KeePort send the link. A recipient password is then required, because the server sees the key while it sends the e-mail. Needs e-mail to be set up. |
+| **Recipients may be asked to confirm their e-mail address with a code** | The user can require a code that KeePort sends to the recipient. Needs e-mail to be set up. |
+
+Below the rules:
+
+- **Users:** for each user **Default** (follows the rule), **Allowed** or **Blocked**. **May share** shows the result.
+- **Vaults:** untick a vault to forbid sharing its entries, for example a team vault. Existing links from that vault stop working.
+- **Shares:** all links with label, owner, vault, validity, views and status. **Revoke** deletes the secret at once.
+
+Sharing always needs read-write access to the vault. The audit log records sharing in the category **Sharing**.
+
+![Sharing settings](images/admin-sharing.webp)
+
 ### Rate limits
 
 Limits are counted in requests per minute per IP address. Changes take effect immediately and survive restarts.

@@ -42,8 +42,9 @@ The server stores your vaults only as encrypted files. It never receives a maste
 6. [Security report](Security-Report) – weak, reused, old and breached passwords.
 7. [Import and export](Import-and-Export) – move entries from another password manager, download a vault as CSV.
 8. [Keyboard shortcuts](Keyboard-Shortcuts) – work without the mouse, and the command palette.
-9. [Account settings](Account-Settings) – your password, auto-lock, clipboard and other preferences.
-10. [KeePass apps](KeePass-Apps) – connect KeePass2Android and KeePassium via WebDAV.
+9. [Sharing secrets](Sharing-Secrets) – send an entry to someone without an account through an encrypted link.
+10. [Account settings](Account-Settings) – your password, auto-lock, clipboard and other preferences.
+11. [KeePass apps](KeePass-Apps) – connect KeePass2Android and KeePassium via WebDAV.
 
 ### Background and help
 

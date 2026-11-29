@@ -38,7 +38,9 @@ KeePort uses two ports:
 | Port | Serves | Who should reach it |
 |---|---|---|
 | `8080` (configurable) | Web vault and WebDAV | Your devices, through HTTPS if anything leaves your LAN |
-| `8081` | Admin console, always over HTTPS with a self-signed certificate | Only you, from your LAN or a VPN. Never the internet. |
+| `8081` (configurable) | Admin console, always over HTTPS with a self-signed certificate | Only you, from your LAN or a VPN. Never the internet. |
+
+If a port is already used on your NAS or server (Docker reports `port is already allocated`), choose another host port in `.env`: `KEEPORT_HTTP_HOST_PORT` for the web vault and WebDAV, `KEEPORT_ADMIN_HOST_PORT` for the admin console, e.g. `KEEPORT_ADMIN_HOST_PORT=8444`. The admin console is then at `https://<host>:8444/admin`. See [Ports already in use](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#ports-already-in-use).
 
 - [Who can reach the admin console?](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#who-can-reach-the-admin-console) – what `KEEPORT_ADMIN_BIND` does and why a VPS needs `127.0.0.1`.
 - [The admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning) – why your browser warns once and how to check the fingerprint.

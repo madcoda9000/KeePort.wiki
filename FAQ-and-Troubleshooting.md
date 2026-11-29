@@ -103,6 +103,7 @@ To make sure you are talking to your own KeePort, compare the SHA-256 fingerprin
 - Use **`https://`**. Plain `http://` to the admin port fails with errors such as "connection reset".
 - Use the admin port (`8081` by default). On the web vault port, `/admin` returns `404`.
 - Check `KEEPORT_ADMIN_BIND` and `KEEPORT_ADMIN_HOST_PORT` in `.env`.
+- If KeePort does not start at all and Docker reports `port is already allocated`, another program uses the port. Set `KEEPORT_ADMIN_HOST_PORT` (or `KEEPORT_HTTP_HOST_PORT`) to a free port, run `docker compose up -d` and use the new port in the address. See [Ports already in use](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#ports-already-in-use).
 
 ## Vaults and permissions
 

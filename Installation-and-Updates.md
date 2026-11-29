@@ -2,8 +2,8 @@ This page is a short map of the installation, update and backup steps. The full,
 
 ## Before you start
 
-- You need Docker with Compose v2.
-- Always install a **release** (for example `v0.14.1`), not the development branch. The latest version is on the [Releases page](https://github.com/madcoda9000/KeePort/releases).
+- You need Docker with Compose v2 on an `amd64` or `arm64` machine.
+- Always install a **release** (for example `v0.28.0`), not the development branch. The latest version is on the [Releases page](https://github.com/madcoda9000/KeePort/releases).
 - Not sure which path fits? See [Choose your path](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-choose-your-path) and [How the pieces fit together](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-how-the-pieces-fit-together).
 
 ## Install
@@ -15,6 +15,21 @@ This page is a short map of the installation, update and backup steps. The full,
 | Linux server or VPS | [Linux server (Caddy / nginx)](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-linux-server-caddy--nginx) |
 
 After the installation, continue with [First steps](First-Steps).
+
+## The ready-made image
+
+*Since 0.28.*
+
+Every release is published as a ready-made image, so nothing is built on your NAS or server:
+
+| Registry | Image |
+|---|---|
+| GitHub (default) | `ghcr.io/madcoda9000/keeport` |
+| Docker Hub | `madcoda9000/keeport` – also found by the registry search of the Synology Container Manager |
+
+- The quickest install needs only two files from the release: `docker-compose.yml` and `.env.example` (saved as `.env`), then `docker compose up -d`. The commands are in the [Quickstart](https://github.com/madcoda9000/KeePort#-quickstart) of the README.
+- To use Docker Hub, set `KEEPORT_IMAGE=docker.io/madcoda9000/keeport` in `.env`.
+- [The image](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-the-image) in the deployment guide explains the tags, how to check which commit an image was built from (`gh attestation verify`) and how to build the image yourself instead.
 
 ## Ports and the admin console
 
@@ -44,6 +59,7 @@ If a reverse proxy sits in front of KeePort, tell KeePort to trust it. Otherwise
 ## Updating
 
 - [Updating](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-updating) – the update script for Synology and QNAP (with backup and automatic rollback), updating by hand, and the Linux steps.
+- Since 0.28 the update script downloads the image of the new release instead of building it, so an update takes seconds. The first update from 0.27.x still builds once.
 - Read the [changelog](https://github.com/madcoda9000/KeePort/blob/main/CHANGELOG.md) and make a backup before every update.
 - After an update, the version badge in the sidebar of the web vault and the admin console shows the running version.
 

@@ -14,6 +14,10 @@ The web vault is the browser part of KeePort. You sign in with your KeePort acco
 
 This is your KeePort account password, not the master password of a vault. To change it, see [Account settings](Account-Settings).
 
+### Too many sign-in attempts
+
+*Since 0.30.* After too many sign-in attempts from your device or network within a minute (10 by default), KeePort pauses signing in for a short time to protect accounts against guessed passwords. Instead of the form you then see a card with a countdown. When it ends, the sign-in opens again by itself, with your username still filled in. This also applies to two-factor sign-in and **Forgot password?**. If it happens often although you did not mistype, let your administrator know – see [the FAQ](FAQ-and-Troubleshooting#too-many-sign-in-attempts-or-too-many-requests-wait-and-try-again).
+
 ### Sign in with a passkey
 
 *Since 0.21.* If you added a [passkey](Account-Settings#passkeys), click **Sign in with a passkey** instead and confirm with your fingerprint, face, device PIN or security key. You need neither username nor password.

@@ -64,11 +64,15 @@ That is by design. Admin accounts can only use the admin console. The web vault 
 
 You open KeePort over plain HTTP while `KEEPORT_COOKIE_SECURE=true` is set. Use the HTTPS address, or set it to `false` if you only use plain HTTP inside your LAN.
 
-### "Too many requests. Wait and try again."
+### "Too many sign-in attempts" or "Too many requests. Wait and try again."
 
 You hit a rate limit (`429 Too Many Requests`). By default, KeePort allows 10 sign-in attempts and 60 WebDAV requests per minute per IP address.
 
-- Wait a minute and try again.
+*Since 0.30*, the sign-in pages of the web vault and the admin console show a card instead of an error line: it says why signing in is paused, counts down the seconds and opens the sign-in again by itself when the time is up. Your username stays filled in; reloading the page keeps the pause.
+
+![Card shown while signing in is paused](images/vault-sign-in-paused.webp)
+
+- Wait until the countdown ends (at most a minute) and try again.
 - If every device is affected at once, KeePort probably sees all of them with the address of your reverse proxy. Check the **Client IP** in **Logs → WebDAV logs**. If it is the same for all devices, [trust your reverse proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy).
 - Otherwise an administrator can raise the limits under **Settings → Rate limits**.
 

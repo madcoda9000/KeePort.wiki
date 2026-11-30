@@ -361,7 +361,7 @@ To change them:
 1. Enter whole numbers of 1 or more.
 2. Click **Save rate limits**.
 
-A client that goes over a limit gets `429 Too Many Requests` and has to wait. Behind a reverse proxy, [trust the proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) first; otherwise all devices share one quota.
+A client that goes over a limit gets `429 Too Many Requests` and has to wait. *Since 0.30*, the sign-in pages show such a client a card with a countdown instead of an error line; in the admin console it also points to trusting the reverse proxy and to this setting. Behind a reverse proxy, [trust the proxy](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-trust-your-reverse-proxy) first; otherwise all devices share one quota.
 
 ### Vault versions retention
 

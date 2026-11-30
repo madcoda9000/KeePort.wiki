@@ -26,10 +26,11 @@ Account settings that you choose in the web vault, such as auto-lock time or whe
 
 ## Outgoing connections
 
-KeePort makes no outside connections by default. Each one below is off until a user turns it on or uses it.
+KeePort makes one outside connection by itself: the update check (*since 0.29*). Every other one below is off until a user turns it on or uses it.
 
 | Connection | From | When | Who sees what |
 |---|---|---|---|
+| Update check | The KeePort server | Two minutes after the start and then every 12 hours, unless an administrator turns it off under **Settings → Updates** or the server sets `KEEPORT_UPDATE_CHECK=false`. | GitHub (`api.github.com`) sees the server's IP address when the server reads KeePort's public release list. No version number, users or vault data are sent. KeePort keeps only the version numbers and whether a release contains security fixes; release notes are not shown. |
 | Website icons | Your browser | Only if you turn on **Load website icons** in [Account settings](Account-Settings) (*since 0.11*). | Each website sees your IP address when your browser loads its icon. The KeePort server never sees the URLs. |
 | Save website icon | The KeePort server | Only when a user clicks **Save website icon** in an entry (*since 0.14*). | The server downloads the icon once. It sends only the host name of the site. The browser then stores the icon in the vault. |
 | Have I Been Pwned | Your browser | Only if you turn on **Check passwords against Have I Been Pwned** in your account settings (*since 0.14*). | The browser sends only the first 5 characters of each password's SHA-1 hash, with padding, and compares the rest locally. Neither the passwords nor the KeePort server are involved. |

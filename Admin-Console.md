@@ -19,6 +19,21 @@ The admin console is where administrators manage KeePort: vault files, users, pe
 
 If KeePort's data is stored in a Docker volume or not mounted at all, every page shows the warning **Your data may not be backed up**, with a link to the storage details and to the guide for moving the data to a folder.
 
+## Update notice
+
+*Since 0.29.* When a new KeePort version is out, the admin console says so after you sign in: on a computer in a window, on a phone as a card at the top of the page.
+
+![Notice about a new KeePort version](images/admin-update-notice.webp)
+
+- It shows the new and the installed version, when the new one was released and how many versions you are behind.
+- Releases with security fixes are marked in red with **Security fixes**. Install them soon.
+- **How to update** shows the command for the update script on a Synology or QNAP NAS (`sudo bash keeport/scripts/keeport-update.sh`) with a copy button, and **All ways to update** opens the update section of the deployment guide.
+- **What's new** opens the release page of the newest version on GitHub in a new tab.
+- **Remind me in 7 days** (or Esc, or the X) hides the notice in this browser for seven days. If an even newer version comes out in the meantime, the notice shows again right away.
+- While an update is available, a dot on the version badge at the top of the sidebar says so, also after you put the notice off. The [Dashboard](#dashboard) shows the newest version, and administrators with a confirmed address get [one e-mail per version](#e-mail).
+
+KeePort checks GitHub's release list two minutes after the start and then every 12 hours. You turn it off under [Settings → Updates](#updates).
+
 ## Dashboard
 
 *Since 0.10.*
@@ -269,7 +284,7 @@ The app that uses this credential can no longer connect. The row stays in the li
 
 ## Settings
 
-Server-wide settings. *Since 0.26.1* the page has a menu on the left with the areas **E-mail**, **Two-factor sign-in**, **Sharing secrets**, **Rate limits**, **Vault versions**, **Audit log** and **Data storage**; only the chosen area is shown on the right. On narrow screens the menu is a row above the area. The page remembers the last area while you stay signed in; the warning about the data storage opens **Data storage** directly.
+Server-wide settings. *Since 0.26.1* the page has a menu on the left with the areas **E-mail**, **Two-factor sign-in**, **Sharing secrets**, **Rate limits**, **Vault versions**, **Updates** (*since 0.29*), **Audit log** and **Data storage**; only the chosen area is shown on the right. On narrow screens the menu is a row above the area. The page remembers the last area while you stay signed in; the warning about the data storage opens **Data storage** directly.
 
 ![Settings page](images/admin-settings.webp)
 
@@ -292,6 +307,7 @@ Server-wide settings. *Since 0.26.1* the page has a menu on the left with the ar
 | Admin certificate expires | within 30 days | weekly |
 | Data not in a host folder | Docker volume or not mounted | weekly |
 | Low disk space | under 1 GB or 5 % free | daily |
+| New KeePort version (*since 0.29*) | a new release is out; the subject says when it includes security fixes | once per version |
 
 **Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes. Each e-mail is listed in the [E-mail log](#e-mail-log).
 
@@ -359,6 +375,21 @@ The **Vault versions** card sets how many [earlier versions](#vault-versions) ar
 | **Keep versions for (days)** | Older versions are removed once a day. `0` keeps them regardless of age. | 90 |
 
 The card also shows how much space the kept versions use. Versions are stored in `/data/vault-versions`, so a backup of the data folder includes them. Changes are logged as `VersionSettingsChanged`.
+
+### Updates
+
+*Since 0.29.* Controls the [update notice](#update-notice).
+
+![Settings area Updates](images/admin-update-settings.webp)
+
+| Setting | Meaning |
+|---|---|
+| **Look for new KeePort versions** | On by default. KeePort reads its release list from `api.github.com` two minutes after the start and then every 12 hours. GitHub sees the server's IP address, but not the version, users or vaults. Off: no notice, no e-mail, no request to GitHub. |
+| **Show the notice in the web vault too** | On by default. Web vault users then see a short hint that a new version is out. They cannot install it themselves. |
+
+Above the switches, the area shows the result of the last check (up to date, or which version is available with a link to its release page), when it ran, and the error if the last check failed. **Check now** asks GitHub right away, at most once a minute.
+
+If the server sets `KEEPORT_UPDATE_CHECK=false`, the check is off for good and the area says so.
 
 ### Audit log retention
 

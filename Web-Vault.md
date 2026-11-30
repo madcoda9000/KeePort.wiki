@@ -44,6 +44,10 @@ KeePort always shows the same answer, whether an account matches or not. If your
 
 *Since 0.19.* If an administrator invited you, the e-mail contains a link (valid for 48 hours). Open it, choose your password, then sign in. Your e-mail address counts as confirmed.
 
+### Notice about a new version
+
+*Since 0.29.* When a new KeePort version is out, the web vault says so after you sign in, unless your administrator turned this off. On a computer it is a window, on a phone a card at the top of the page. **What's new** opens the release page on GitHub; your administrator installs the update. **Remind me in 7 days** hides the notice in this browser for seven days. Releases with security fixes are marked in red – let your administrator know.
+
 ## Choose a vault file
 
 After signing in, the sidebar lists your vaults under **Shared vaults**.

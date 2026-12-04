@@ -21,6 +21,7 @@
 
 **Apps and security**
 - [KeePass apps (WebDAV)](KeePass-Apps)
+- [Browser extension (beta)](Browser-Extension)
 - [Privacy and security](Privacy-and-Security)
 
 **Help**

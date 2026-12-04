@@ -37,6 +37,8 @@ KeePort makes one outside connection by itself: the update check (*since 0.29*).
 
 The update script for Synology and QNAP contacts GitHub to find and download a release, but only when an administrator runs it.
 
+The [browser extension](Browser-Extension) (*since 0.31*) talks only to your own KeePort, over WebDAV with an app password. It stores the address, the WebDAV username and the app password in the browser profile, never the master password; it decrypts vaults only in its own memory and reaches a web page only when you click its icon there.
+
 ### Website icon downloads by the server
 
 When a user clicks **Save website icon**, the server fetches the icon because browsers cannot read images from other sites. These downloads:

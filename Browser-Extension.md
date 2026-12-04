@@ -40,6 +40,22 @@ If the page uses plain `http://` but the entry belongs to an `https://` site, th
 
 ![Warning before filling an unencrypted page](images/extension-insecure.webp)
 
+## Save a new login
+
+*Since 0.32.* Type your username and password into the page's login or sign-up form, but before you submit it, click the KeePort Connect icon → **New login** (+) → **Take from this page**. The form takes over username, password and the website; give it a title, choose the vault and the folder and click **Save**. **Generate password** (dice) fills in a random password of 20 characters for a sign-up.
+
+If an entry for this site with the same username exists already, the extension asks whether to update its password instead of creating a second entry.
+
+![Saving a new login with KeePort Connect](images/extension-new-login.webp)
+
+## Edit an entry
+
+*Since 0.32.* **Edit** (pencil) next to an entry opens its title, username, password, website, notes and TOTP secret (an `otpauth://` address or the Base32 secret; empty removes TOTP). After changing a password on a website, **Take the new password from this page** copies it from the page's form. The previous state of the entry stays in its history, as in the web vault; folders, tags, attachments and custom fields stay as they are.
+
+Saving writes the vault to KeePort right away, so the change is in the web vault and on your phone too. If someone else saved the vault in the meantime, the extension applies your change to the newest version. If that person changed **the same entry**, nothing is overwritten: the extension says so and shows the newest values, so you can redo your change.
+
+Saving needs an app password with **read and write** permission on the vault; with read-only permission the extension shows no edit buttons.
+
 ## Locking
 
 The vaults lock after 15 minutes without using the extension, when your screen locks, when you close the last browser window (also if the browser keeps running in the background, as Edge does with its startup boost), and when you click the lock button. Change the time in the settings under **Locking and clipboard**.
@@ -55,7 +71,8 @@ The vaults lock after 15 minutes without using the extension, when your screen l
 ## Limits of the beta
 
 - Login forms inside embedded frames cannot be filled yet; the popup says so, copying still works.
-- New logins are not saved, and entries cannot be edited.
+- New logins are not offered for saving automatically after you submit a form; save them with **New login → Take from this page**.
+- Folders, tags, attachments and custom fields are edited in the web vault.
 - Firefox: without a signed version, the add-on has to be loaded again after each restart.
 
 See also the setup in the [deployment guide](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-browser-extension-beta).

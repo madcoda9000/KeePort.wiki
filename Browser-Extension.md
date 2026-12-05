@@ -9,7 +9,7 @@ The extension is not in the browser stores yet. Download the ZIP for your browse
 | Browser | How |
 |---|---|
 | Chrome, Edge, Brave | Open `chrome://extensions` (Edge: `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the unpacked folder. |
-| Firefox | Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `manifest.json`. Firefox removes it when it restarts, until a signed version is available. |
+| Firefox 140 or newer (desktop) | Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `manifest.json`. Firefox removes it when it restarts, until a signed version is available. |
 
 ## Set up
 

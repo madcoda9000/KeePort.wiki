@@ -1,4 +1,4 @@
-KeePort is a self-hosted server for KeePass (KDBX) files. It keeps your `.kdbx` files in one place on your own NAS or server, opens them in any modern browser, syncs them to KeePass apps on your phone via WebDAV, and lets you share each vault with other people as read only or read and write. This manual describes KeePort 0.17.
+KeePort is a self-hosted server for KeePass (KDBX) files. It keeps your `.kdbx` files in one place on your own NAS or server, opens them in any modern browser, syncs them to KeePass apps on your phone via WebDAV, and lets you share each vault with other people as read only or read and write. This manual describes the current release of KeePort. Newer features are marked with "*Since x.y.*", so you can tell whether your installation already has them.
 
 > **Language:** this manual is in English and uses the English names of menus and buttons. KeePort itself can also be used in German and French (*since 0.17*): choose the language on the sign-in page or under **Profile → Language**. See [Account settings](Account-Settings#language).
 

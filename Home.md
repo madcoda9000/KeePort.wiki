@@ -31,6 +31,7 @@ The server stores your vaults only as encrypted files. It never receives a maste
 1. [Installation and updates](Installation-and-Updates) – install KeePort on Synology, QNAP or Linux, set up HTTPS, update and back up.
 2. [First steps](First-Steps) – create the first administrator, users and vaults, and grant access.
 3. [Admin console](Admin-Console) – every page of the admin console explained.
+4. [Backup and restore](Backup-and-Restore) – encrypted daily backups and the restore wizard (*since 0.33*).
 
 ### If you use the vaults
 

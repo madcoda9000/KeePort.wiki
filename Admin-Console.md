@@ -54,6 +54,7 @@ The console opens on the dashboard. It shows the state of your KeePort instance 
 | **System** | KeePort version, .NET, operating system, whether it runs in Docker, start time. |
 | **Network & admin access** | Container IPs, vault and admin ports, whether admin HTTPS is on, certificate expiry and SHA-256 fingerprint, trusted proxies. |
 | **Data storage** | Whether data is in a host folder or a Docker volume, the data directory and its source on the host. |
+| **Backups** (*since 0.33*) | The last and next backup, whether a passphrase is set, and the backup folder. The arrow opens [Backups](Backup-and-Restore). |
 
 A **Needs attention** box appears when something needs a look:
 
@@ -61,6 +62,9 @@ A **Needs attention** box appears when something needs a look:
 - Conflict copies wait for review.
 - The admin certificate expires within 30 days. KeePort renews it on the next restart.
 - Failed admin sign-ins in the last 24 hours.
+- Backups do not work: no passphrase, folder not writable, last backup failed, or no successful backup for two days (*since 0.33*).
+
+On a KeePort without vaults and other accounts, the dashboard offers **Restore from a backup** (*since 0.33*), see [Backup and restore](Backup-and-Restore#moving-to-a-new-server-or-starting-over).
 
 KeePort only counts sign-ins per hour. It stores no names, IP addresses or passwords for this and keeps the counts for 30 days. Values that could not be read show **Not available**, never zero. Docker's own status is not visible from inside the container; use an external monitor to know when the whole container is down.
 
@@ -284,7 +288,7 @@ The app that uses this credential can no longer connect. The row stays in the li
 
 ## Settings
 
-Server-wide settings. *Since 0.26.1* the page has a menu on the left with the areas **E-mail**, **Two-factor sign-in**, **Sharing secrets**, **Rate limits**, **Vault versions**, **Updates** (*since 0.29*), **Audit log** and **Data storage**; only the chosen area is shown on the right. On narrow screens the menu is a row above the area. The page remembers the last area while you stay signed in; the warning about the data storage opens **Data storage** directly.
+Server-wide settings. *Since 0.26.1* the page has a menu on the left with the areas **E-mail**, **Two-factor sign-in**, **Sharing secrets**, **Rate limits**, **Vault versions**, **Updates** (*since 0.29*), **Audit log**, **Backups** (*since 0.33*, see [Backup and restore](Backup-and-Restore)) and **Data storage**; only the chosen area is shown on the right. On narrow screens the menu is a row above the area. The page remembers the last area while you stay signed in; the warning about the data storage opens **Data storage** directly.
 
 ![Settings page](images/admin-settings.webp)
 
@@ -307,6 +311,7 @@ Server-wide settings. *Since 0.26.1* the page has a menu on the left with the ar
 | Admin certificate expires | within 30 days | weekly |
 | Data not in a host folder | Docker volume or not mounted | weekly |
 | Low disk space | under 1 GB or 5 % free | daily |
+| No successful backup for two days (*since 0.33*) | backups are set up, but none worked for two days | daily |
 | New KeePort version (*since 0.29*) | a new release is out; the subject says when it includes security fixes | once per version |
 
 **Send test e-mail** sends a message to your own address right away and shows the mail server's answer if it fails. Below, the card shows how many e-mails are waiting, sent and failed in the last 7 days, and the last error. Failed e-mails are retried after 1, 5, 15 and 60 minutes. Each e-mail is listed in the [E-mail log](#e-mail-log).
@@ -447,6 +452,7 @@ Open **Logs → Audit log** (clicking **Logs** opens it directly). The page show
 | Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded`, `VaultVersionRestored` |
 | WebDAV | `AppPasswordCreated`, `AppPasswordRevoked` |
 | Settings | `RateLimitsChanged`, `AuditRetentionChanged`, `VersionSettingsChanged`, `EmailSettingsChanged`, `TestEmailSent` |
+| Backups (*since 0.33*) | `BackupCreated`, `BackupFailed`, `BackupVerified`, `BackupDeleted`, `BackupDownloaded`, `BackupUploaded`, `BackupSettingsChanged`, `RestorePreviewed`, `RestoreStarted`, `RestoreCompleted`, `RestoreFailed`. Scheduled runs show *System* as the user. |
 
 | Column | Meaning |
 |---|---|

@@ -62,12 +62,13 @@ If a reverse proxy sits in front of KeePort, tell KeePort to trust it. Otherwise
 
 - [Updating](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-updating) – the update script for Synology and QNAP (with backup and automatic rollback), updating by hand, and the Linux steps.
 - Since 0.28 the update script downloads the image of the new release instead of building it, so an update takes seconds. The first update from 0.27.x still builds once.
-- Read the [changelog](https://github.com/madcoda9000/KeePort/blob/main/CHANGELOG.md) and make a backup before every update.
+- Read the [changelog](https://github.com/madcoda9000/KeePort/blob/main/CHANGELOG.md) and make a backup before every update (**Settings → Backups → Back up now**).
 - After an update, the version badge in the sidebar of the web vault and the admin console shows the running version.
 
 ## Backups
 
-- [Backup & restore](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-backup--restore) – what is in `/data` and how to back it up.
+- [Backup and restore](Backup-and-Restore) – *since 0.33* KeePort backs itself up every day and restores everything or a selection with a wizard. Set `KEEPORT_BACKUP_PASSPHRASE`, `KEEPORT_BACKUP_PATH` and `TZ` in `.env`.
+- [Backup & restore in the deployment guide](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-backup--restore) – the setup steps and the manual way without the built-in backup.
 - [Move data from the Docker volume to a folder](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#move-data-from-the-docker-volume-to-a-folder) – needed if **Settings → Data storage** in the admin console shows *Docker volume*.
 
 ## Configuration

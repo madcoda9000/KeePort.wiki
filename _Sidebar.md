@@ -6,6 +6,7 @@
 
 **Administration**
 - [Admin console](Admin-Console)
+- [Backup and restore](Backup-and-Restore)
 
 **Web vault**
 - [Using the web vault](Web-Vault)

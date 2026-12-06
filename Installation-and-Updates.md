@@ -63,6 +63,7 @@ If a reverse proxy sits in front of KeePort, tell KeePort to trust it. Otherwise
 - [Updating](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-updating) – the update script for Synology and QNAP (with backup and automatic rollback), updating by hand, and the Linux steps.
 - Since 0.28 the update script downloads the image of the new release instead of building it, so an update takes seconds. The first update from 0.27.x still builds once.
 - Read the [changelog](https://github.com/madcoda9000/KeePort/blob/main/CHANGELOG.md) and make a backup before every update (**Settings → Backups → Back up now**).
+- *Since 0.33.1:* own additions to `docker-compose.yml` (e.g. an extra network) go into `docker-compose.override.yml`; the update script keeps that file and warns before it replaces an edited `docker-compose.yml`. See [Own additions to docker-compose.yml](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#own-additions-to-docker-composeyml).
 - After an update, the version badge in the sidebar of the web vault and the admin console shows the running version.
 
 ## Backups

@@ -7,6 +7,7 @@
 **Administration**
 - [Admin console](Admin-Console)
 - [Backup and restore](Backup-and-Restore)
+- [Container log](Container-Log)
 
 **Web vault**
 - [Using the web vault](Web-Vault)

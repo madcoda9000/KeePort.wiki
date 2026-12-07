@@ -75,6 +75,7 @@ If a reverse proxy sits in front of KeePort, tell KeePort to trust it. Otherwise
 ## Configuration
 
 - [Configuration reference](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-configuration-reference) – every `KEEPORT_*` variable in `.env`.
+- [Container log](Container-Log) – *since 0.34* one line per event with time, level and area; `KEEPORT_LOG_LEVEL` sets how much KeePort writes.
 - [Request limits](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#request-limits) – sign-in and WebDAV rate limits. You change them in the admin console under **Settings** (see [Admin console](Admin-Console#settings)).
 
 ## Problems during installation

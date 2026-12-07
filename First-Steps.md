@@ -11,7 +11,7 @@ This page takes you from a freshly installed KeePort to a first user who opens a
 
 ## Step 1: Create the first administrator
 
-On the first start, KeePort writes a one-time setup token to the container log.
+On the first start, KeePort writes a one-time setup token to the [container log](Container-Log).
 
 1. Show the token:
 
@@ -19,7 +19,18 @@ On the first start, KeePort writes a one-time setup token to the container log.
    docker compose logs keeport | grep -i "setup token"
    ```
 
-   Use `sudo` on Synology. In Container Manager you find it under **Container → keeport → Log**.
+   Use `sudo` on Synology. In Container Manager you find it under **Container → keeport → Log**; search for `setup token`.
+
+   *Since 0.34* the token comes in a notice at the end of the start messages:
+
+   ```text
+   2026-12-07 09:13:58 WARN  [Setup] KeePort first-run setup: no administrator exists yet.
+   2026-12-07 09:13:58 WARN  [Setup] 1. Open https://<this server>:8081/admin
+   2026-12-07 09:13:58 WARN  [Setup] 2. Enter the one-time setup token: Xy3…
+   2026-12-07 09:13:58 WARN  [Setup] 3. Create the administrator account.
+   ```
+
+   The notice repeats every 10 minutes until the administrator exists, so it is always near the end of the log — you do not need to scroll far or restart the container. The setup page says where to find it as well.
 2. Open the admin console with **`https://`**: `https://<host>:8081/admin`.
 3. Your browser warns about the self-signed certificate. This is expected. Accept it once (see [the admin certificate warning](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#the-admin-certificate-warning)).
 
@@ -31,7 +42,7 @@ On the first start, KeePort writes a one-time setup token to the container log.
    - **Password** – at least 10 characters, not the same as the username.
 5. Click **Create admin**.
 
-The token works only once. You are signed in and the **Dashboard** opens.
+The token works only once. You are signed in and the **Dashboard** opens, and the log says `First administrator … created; the setup token is no longer valid.` The token stays valid until then, also across restarts. A wrong token is recorded as `SetupFailed` in the log and the audit log.
 
 > If the log shows no setup token, an administrator already exists. Sign in at `/admin` instead.
 

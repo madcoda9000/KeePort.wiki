@@ -434,7 +434,7 @@ Your own admin account is managed from the sidebar, not from **Settings**.
 
 *Since 0.16.*
 
-Open **Logs → Audit log** (clicking **Logs** opens it directly). The page shows who signed in and who changed users, vaults, permissions, WebDAV app passwords and settings, and when. Passwords, tokens and vault contents are never logged.
+Open **Logs → Audit log** (clicking **Logs** opens it directly). The page shows who signed in and who changed users, vaults, permissions, WebDAV app passwords and settings, and when. Passwords, tokens and vault contents are never logged. *Since 0.34* every entry also appears as one line in the [container log](Container-Log).
 
 ![Audit log page](images/admin-audit-log.webp)
 
@@ -446,7 +446,7 @@ Open **Logs → Audit log** (clicking **Logs** opens it directly). The page show
 
 | Area | Action tags |
 |---|---|
-| Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted`, `InvitationAccepted`, `PasswordResetRequested`, `PasswordResetCompleted` |
+| Sign-in | `LoginSucceeded`, `LoginFailed`, `Logout`, `SetupCompleted`, `SetupFailed` (*since 0.34*: a wrong setup token), `InvitationAccepted`, `PasswordResetRequested`, `PasswordResetCompleted` |
 | Own account | `PasswordChanged`, `EmailChanged`, `SettingsChanged`, `EmailVerified` |
 | Users | `UserCreated`, `UserRoleChanged`, `UserDisabled`, `UserEnabled`, `UserPasswordReset`, `UserDeleted`, `InvitationSent` |
 | Vaults | `VaultUploaded`, `VaultRenamed`, `VaultDeleted`, `VaultRestored`, `VaultPermissionsChanged`, `VaultSaved`, `VaultConflictCopy`, `VaultDownloaded`, `VaultVersionRestored` |

@@ -198,7 +198,11 @@ KeePort keeps at least one enabled administrator. The last one cannot be disable
 
 ### There is no setup token in the log
 
-An administrator already exists. Sign in at `/admin`.
+An administrator already exists — *since 0.34* the log says `First administrator … created; the setup token is no longer valid.` Sign in at `/admin`.
+
+### A message shows an "Error ID"
+
+*Since 0.34.* Something went wrong on the server. Search the [container log](Container-Log#error-ids) for the ID, e.g. `docker compose logs keeport | grep -A 20 1a2b3c4d`, and include the lines when you report the problem.
 
 ### The WebDAV log shows the same Client IP for every device
 

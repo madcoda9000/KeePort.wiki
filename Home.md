@@ -32,6 +32,7 @@ The server stores your vaults only as encrypted files. It never receives a maste
 2. [First steps](First-Steps) – create the first administrator, users and vaults, and grant access.
 3. [Admin console](Admin-Console) – every page of the admin console explained.
 4. [Backup and restore](Backup-and-Restore) – encrypted daily backups and the restore wizard (*since 0.33*).
+5. [Container log](Container-Log) – what KeePort writes to the container log, error IDs and fail2ban (*since 0.34*).
 
 ### If you use the vaults
 

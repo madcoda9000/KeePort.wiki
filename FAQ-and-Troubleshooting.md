@@ -64,6 +64,14 @@ That is by design. Admin accounts can only use the admin console. The web vault 
 
 You open KeePort over plain HTTP while `KEEPORT_COOKIE_SECURE=true` is set. Use the HTTPS address, or set it to `false` if you only use plain HTTP inside your LAN.
 
+### "Too many wrong codes for this account"
+
+*Since 0.35.1.* Ten wrong codes for the second factor within 15 minutes lock the codes of the account for 15 minutes — also for new sign-ins with the password. Wait, then sign in again. If you did not enter these codes yourself, someone knows your password: change it right away (**Profile → Password**).
+
+### KeePort does not start: "no admin port is set"
+
+*Since 0.35.1.* KeePort was started without the `docker-compose.yml` of the release (e.g. with `docker run` or a container template) and without an admin port. Use the release's `docker-compose.yml`, or set `KeePort__AdminPorts__0=8081` and `ASPNETCORE_URLS=http://+:8080;http://+:8081` — see [The image](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-the-image).
+
 ### "Too many sign-in attempts" or "Too many requests. Wait and try again."
 
 You hit a rate limit (`429 Too Many Requests`). By default, KeePort allows 10 sign-in attempts and 60 WebDAV requests per minute per IP address.

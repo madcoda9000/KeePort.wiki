@@ -49,7 +49,7 @@ Below the language, **Keyboard shortcuts** turns the [keyboard shortcuts](Keyboa
 |---|---|
 | **Email address** | Your contact address. It is shown below your username in the sidebar. The field is required and must be a valid email address. |
 
-Click **Save email address** to save it.
+Click **Save email address** to save it. *Since 0.35.1*, a new address needs your **current password** as well, so nobody can move your account to another mailbox from a browser you left open.
 
 ### Confirm your e-mail address
 

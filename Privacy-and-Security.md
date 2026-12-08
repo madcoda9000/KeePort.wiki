@@ -73,9 +73,11 @@ KeePort sends a strict Content-Security-Policy, so the pages can only load code 
 - After sign-in, the browser gets a session cookie. It is `HttpOnly` and `SameSite`, and changes are protected by CSRF tokens.
 - Over HTTPS the cookie is always `Secure`. Set `KEEPORT_COOKIE_SECURE=true` when KeePort is served over HTTPS.
 - The admin console and the web vault use separate sessions.
-- A session lasts 12 hours by default and is extended while you keep using KeePort.
+- A session lasts 12 hours by default and is extended while you keep using KeePort, but *since 0.35.1* for at most 7 days; then you sign in again.
 - **Sign out** ends the session on the server.
-- Disabling an account stops its sessions and its WebDAV app passwords at once. Deleting an account removes its sessions.
+- *Since 0.35.1*, changing your password signs out all your other browsers.
+- Disabling an account stops its sessions and its WebDAV app passwords at once; *since 0.35.1* the sessions are deleted, so they do not come back when the account is enabled again. The same happens when an administrator changes an account's role. Deleting an account removes its sessions.
+- *Since 0.35.1*, ten wrong second-factor codes within 15 minutes lock the account's codes for 15 minutes, so a known password does not allow guessing the code.
 
 In the web vault, an unlocked vault also locks automatically. Details are in [Web vault](Web-Vault) and [Account settings](Account-Settings).
 

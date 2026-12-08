@@ -169,6 +169,8 @@ KeePort never silently overwrites a vault. Every save is checked against the ver
 - They have no access grants, so only administrators see them.
 - The dashboard counts them and lists them under **Needs attention**.
 
+*Since 0.35.2*, a vault keeps at most **10** conflict copies. Further outdated saves are refused without a copy, and the person gets a message to reload the vault. Delete conflict copies you no longer need. A vault from the recycle bin is only restored when no other active vault has its name — rename one of them first.
+
 What you can do with a conflict copy:
 
 - **Download** it and give it to the person who made the change, or merge it in a KeePass app.
@@ -299,7 +301,7 @@ Server-wide settings. *Since 0.26.1* the page has a menu on the left with the ar
 | Field | Meaning |
 |---|---|
 | **SMTP server**, **Port**, **Security** | e.g. `smtp.example.com`, `587` with STARTTLS or `465` with SSL/TLS. *None* only for a relay in your own network. |
-| **Username**, **Password** | If the server needs a sign-in. The password is stored encrypted and never shown again; leave the field empty to keep it. |
+| **Username**, **Password** | If the server needs a sign-in. The password is stored encrypted and never shown again; leave the field empty to keep it. *Since 0.35.2*, it must be entered again when you change the server, port, security or username, so the stored password never goes to another server. |
 | **Sender address**, **Sender name** | Who the e-mails come from. |
 | **Web vault address** | Links in e-mails point here, e.g. `https://vault.example.com`. Never the admin console. |
 

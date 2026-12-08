@@ -203,7 +203,7 @@ You cannot add, edit, move or delete entries, and you cannot change folders or t
 | Action | How | Effect |
 |---|---|---|
 | Lock | Click **Lock vault**, or press **Shift+L** (*since 0.25*). | The decrypted data is discarded from this browser tab. You stay signed in and can unlock again. |
-| Auto-lock | Leave the tab in the background. | After the auto-lock delay (5 minutes by default) the vault locks. Returning to the tab earlier cancels the timer. |
+| Auto-lock | Do not use the vault — in another tab or in front of you. | After the auto-lock delay (5 minutes by default) without a key, click, touch or scroll in the KeePort tab, the vault locks. *Since 0.35.2* also while the tab is in front; before, only in the background. A computer that wakes from sleep after the delay locks at once. |
 | Sign out | Click **Sign out** in the header. | The vault is locked and your session ends. |
 
 When the vault locks, a copied value that is still waiting to be cleared is removed from the clipboard. The auto-lock delay is set in the [account settings](Account-Settings).

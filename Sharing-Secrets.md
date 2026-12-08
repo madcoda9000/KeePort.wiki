@@ -4,6 +4,8 @@ You can share an entry with someone who has no KeePort account – a colleague, 
 
 The entry is encrypted in your browser. The key is only in the link, in the part after `#`, which browsers never send to a server. KeePort stores only the encrypted data and cannot read it – neither can your administrator.
 
+*Since 0.35.2*, only someone with the **whole link** can reach a share: the share's ID alone (for example from a proxy log) shows nothing and cannot use up the share's wrong-password attempts. When the recipient opens the link, the key is removed from the address bar and the browser history.
+
 Sharing is **off** until an administrator turns it on (see [Admin console](Admin-Console#sharing-secrets)). You need read-write access to the vault.
 
 ## Share an entry

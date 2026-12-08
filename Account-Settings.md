@@ -77,7 +77,7 @@ The e-mails name the time, browser and IP address, never a password. If you did 
 
 | Option | What it does | Default |
 |---|---|---|
-| **Auto-lock delay (minutes)** | How long the vault stays unlocked after you leave the KeePort tab, for example by switching to another tab. If you come back earlier, the timer stops. Allowed: 1 to 1440 minutes. | 5 |
+| **Auto-lock delay (minutes)** | How long the vault stays unlocked while you do not use it. *Since 0.35.2* this counts in the background and in front: any key, click, touch or scroll in the KeePort tab starts the time again. Allowed: 1 to 1440 minutes. | 5 |
 | **Clear clipboard after (seconds)** | Copied passwords, usernames, codes and field values are removed from the clipboard after this time. 0 turns clearing off. Allowed: 0 to 600 seconds. *Since 0.11.* | 30 |
 | **Load website icons** | Shows the favicon of each entry's website in the table and the form. *Since 0.11.* | Off |
 | **Check passwords against Have I Been Pwned** | Adds the breach check to the [security report](Security-Report). *Since 0.14.* | Off |

@@ -29,7 +29,7 @@ Open **Admin console → Settings → Backups**.
 
 ### What a backup contains
 
-Everything KeePort keeps in `/data`: accounts, vault files and their earlier versions, permissions, app passwords, settings, secret links, the **audit log**, the **WebDAV log**, the e-mail log, the admin console's certificate and the keys that protect the SMTP password and authenticator secrets. KeePort makes the backup while it keeps running; saves wait a moment while the vault files are copied, they do not fail.
+Everything KeePort keeps in `/data`: accounts, vault files and their earlier versions, permissions, app passwords, settings, secret links, the **audit log**, the **WebDAV log**, the e-mail log, the admin console's certificate and the keys that protect the SMTP password and authenticator secrets. KeePort makes the backup while it keeps running; saves wait a moment while the vault files are copied, they do not fail. *Since 0.35.3* the unencrypted working copy is made inside the data folder and removed right after; only the encrypted file goes to the backup folder.
 
 The file `keeport-backup-<date>-<time>-v<version>.kpbak` is compressed and encrypted with AES-256-GCM. Its readable part names only the date, the KeePort version and the key ID of the passphrase — no users, vaults or paths.
 
@@ -43,6 +43,8 @@ The file `keeport-backup-<date>-<time>-v<version>.kpbak` is compressed and encry
 ## Restore
 
 Click **Restore** next to a backup, or **Upload backup** first for a file from elsewhere. If the backup was made with another passphrase, KeePort asks for it. KeePort then decrypts and checks the backup and shows **What would change** — nothing has been changed at this point.
+
+*Since 0.35.3*, KeePort refuses a backup whose contents it would never write itself (for example file names outside the vault folder or foreign key files), that is unusually large or expensive to open, or that does not fit on the data volume with 512 MiB to spare. The message says why.
 
 ![Restore wizard with the comparison](images/admin-restore.webp)
 
@@ -73,7 +75,7 @@ Click **Restore completely** or **Restore selection**, enter your account passwo
 2. restarts and applies the restore before it serves anything again — the page waits and says when KeePort is back, usually within a minute,
 3. signs out everyone except you and sends an e-mail to the administrators.
 
-KeePass apps keep working with their app passwords. After a complete restore, the previous state stays in the data folder as `.before-restore-<time>` for 7 days. If applying fails, KeePort keeps the previous state; the reason is in the container log, the audit log and the e-mail.
+KeePass apps keep working with their app passwords. After a complete restore, the previous state stays in the data folder as `.before-restore-<time>` for 7 days. If applying fails, KeePort keeps the previous state; the reason is in the container log, the audit log and the e-mail. *Since 0.35.3*, if KeePort stops while it swaps the data (power cut, killed container), the next start puts the previous state back and says so in the container log; start the restore again.
 
 > The restart relies on `restart: unless-stopped` in `docker-compose.yml`. If you run KeePort without a restart policy, start the container yourself after the restore.
 

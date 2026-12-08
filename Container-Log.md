@@ -15,7 +15,7 @@
 ```
 
 - **Time** in the server's time zone, set with `TZ` in `.env` (e.g. `TZ=Europe/Berlin`).
-- **Level:** `INFO` for normal events, `WARN` for failures and for changes to access (deleted users, changed roles, reset two-factor sign-in, restores), `ERROR` for errors.
+- **Level:** `INFO` for normal events, `WARN` for failures and for changes to access (deleted users, changed roles, reset two-factor sign-in, restores), `ERROR` for errors, `CRIT` when KeePort cannot start (e.g. *since 0.35* on data of a newer version).
 - **Area** in brackets: `Start`, `Setup`, `Auth`, `Account`, `Users`, `Vault`, `WebDAV`, `Settings`, `Shares`, `Backup`, `E-mail`, `Update` and others.
 
 ## What it contains

@@ -221,6 +221,10 @@ To see the LAN addresses, let your home network resolve the public name to the N
 3. Check the recipient's spam folder. Many providers want the sender address to belong to the SMTP account.
 4. Notifications and reset links go only to **confirmed** addresses (Profile → **Send code**).
 
+### KeePort stops with "The data in /data was last used by KeePort …"
+
+*Since 0.35.* An older version was started on data that a newer version already brought up to date, for example after changing `KEEPORT_VERSION` back. KeePort stops before it changes anything. Start the newer version again (remove or raise `KEEPORT_VERSION` in `.env`, or run the update script). Going back to an older version needs a [backup](Backup-and-Restore) made with that version, restored into an empty data folder. See [Versions and going back](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#versions-and-going-back).
+
 ### After an update the browser still shows the old version
 
 *Fixed in 0.6.1.* Since then a new release appears on the next page load. Check the version badge in the sidebar. If it still shows the old version, reload the page.

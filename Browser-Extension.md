@@ -7,7 +7,7 @@
 | Browser | How |
 |---|---|
 | Chrome, Edge, Brave | *Since 0.32.* Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/keeport-connect/ffjhbcoajeocklbenmjalhmbjiadcikg). Edge asks once to allow extensions from other stores. The extension updates itself. |
-| Firefox 140 or newer (desktop) | Not on addons.mozilla.org yet (in review). Download `keeport-connect-firefox-<version>.zip` from the [Releases page](https://github.com/madcoda9000/KeePort/releases) and unpack it. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `manifest.json`. Firefox removes it when it restarts. |
+| Firefox 140 or newer (desktop) | *Since 0.35.4.* Install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/keeport-connect/). The extension updates itself. |
 
 ## Set up
 
@@ -71,6 +71,5 @@ The vaults lock after 15 minutes without using the extension, when your screen l
 - Login forms inside embedded frames cannot be filled yet; the popup says so, copying still works.
 - New logins are not offered for saving automatically after you submit a form; save them with **New login → Take from this page**.
 - Folders, tags, attachments and custom fields are edited in the web vault.
-- Firefox: without a signed version, the add-on has to be loaded again after each restart.
 
 See also the setup in the [deployment guide](https://github.com/madcoda9000/KeePort/blob/main/docs/DEPLOYMENT.md#-browser-extension-beta).
